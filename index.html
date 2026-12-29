@@ -95,8 +95,8 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 .join{display:grid;gap:12px;justify-items:start;padding:22px;margin-bottom:32px;border-radius:12px;background:light-dark(#e8f0fe,#1d2738)}.join form{width:100%;max-width:560px}.join .hint{margin:0}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}
 /* 분야 색(반투명): 정치 코랄, 경제 하늘, 사회 연두, 문화 연노랑, 국제 민트, 지역 베이지, 스포츠 살구, IT과학 연보라, 외신 연분홍, 기타 연회색 */
-.k0{--t:rgba(255,82,60,.2);--e:rgba(255,82,60,.38);--c:var(--ink)}.k1{--t:rgba(45,125,255,.2);--e:rgba(45,125,255,.38);--c:var(--ink)}.k2{--t:rgba(70,180,60,.2);--e:rgba(70,180,60,.38);--c:var(--ink)}.k3{--t:rgba(255,214,0,.3);--e:rgba(255,214,0,.6);--c:var(--ink)}.k4{--t:rgba(0,190,170,.2);--e:rgba(0,190,170,.38);--c:var(--ink)}.k5{--t:rgba(150,95,45,.2);--e:rgba(150,95,45,.38);--c:var(--ink)}.k6{--t:rgba(255,145,0,.3);--e:rgba(255,145,0,.38);--c:var(--ink)}.k7{--t:rgba(135,85,250,.2);--e:rgba(135,85,250,.38);--c:var(--ink)}.k8{--t:rgba(250,80,185,.2);--e:rgba(250,80,185,.38);--c:var(--ink)}.k9{--t:rgba(115,125,140,.2);--e:rgba(115,125,140,.38);--c:var(--ink)}
-.fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c);box-shadow:inset 0 0 0 1px var(--e)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
+.k0{--t:rgba(255,82,60,.2);--c:var(--ink)}.k1{--t:rgba(45,125,255,.2);--c:var(--ink)}.k2{--t:rgba(70,180,60,.2);--c:var(--ink)}.k3{--t:rgba(255,214,0,.3);--c:var(--ink)}.k4{--t:rgba(0,190,170,.2);--c:var(--ink)}.k5{--t:rgba(150,95,45,.2);--c:var(--ink)}.k6{--t:rgba(255,145,0,.3);--c:var(--ink)}.k7{--t:rgba(135,85,250,.2);--c:var(--ink)}.k8{--t:rgba(250,80,185,.2);--c:var(--ink)}.k9{--t:rgba(115,125,140,.2);--c:var(--ink)}
+.fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
 .rank li:nth-child(4n+1) .b i{background:light-dark(#aecbfa,#2b4a7d)}.rank li:nth-child(4n+2) .b i{background:light-dark(#f6aea9,#7a3530)}.rank li:nth-child(4n+3) .b i{background:light-dark(#fde293,#6b5a1a)}.rank li:nth-child(4n) .b i{background:light-dark(#a8dab5,#2c5c3a)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-width:1180px;margin-inline:auto;padding:30px 0;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center;width:calc(100% - 2*max(4vw,16px))}.ft .row{margin-left:auto}
@@ -464,7 +464,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>
 {
-const cur='dea7933c6674';
+const cur='d02520f848f1';
 const check=async()=>{try{
   if(document.hidden)return;
   const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
