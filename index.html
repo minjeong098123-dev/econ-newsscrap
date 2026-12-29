@@ -93,9 +93,10 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:600px){.hm>div{display:block}.hm>div>.row{margin-top:14px}.wk li{display:block;padding:7px 2px;text-align:center;line-height:1.4}.wk b{display:block;font-size:13px}.wk span{font-size:14px}.wk small{display:block;font-size:11px;margin:0;line-height:1.3}}
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
-.join{display:grid;gap:12px;justify-items:start;padding:22px;margin-bottom:32px;border-radius:12px;background:light-dark(#e8f0fe,#1d2738)}.join form{width:100%;max-width:560px}.join .hint{margin:0}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}#me{font-weight:600}
-.c1{--c:light-dark(#1967d2,#aecbfa);--t:light-dark(#e8f0fe,#28354d)}.c2{--c:light-dark(#c5221f,#f6aea9);--t:light-dark(#fce8e6,#4a2c2a)}.c3{--c:light-dark(#8a4600,#fde293);--t:light-dark(#fef7e0,#453a1c)}.c4{--c:light-dark(#137333,#a8dab5);--t:light-dark(#e6f4ea,#24402c)}
-.fld.c1,.fld.c2,.fld.c3,.fld.c4{color:var(--c)}.hv .list .f:is(.c1,.c2,.c3,.c4){color:var(--c);background:var(--t)}
+.join{display:grid;gap:12px;justify-items:start;padding:22px;margin-bottom:32px;border-radius:12px;background:light-dark(#e8f0fe,#1d2738)}.join form{width:100%;max-width:560px}.join .hint{margin:0}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}
+/* 분야 색: 정치 빨강, 경제 파랑, 사회 초록, 문화 노랑, 국제 청록, 지역 갈색, 스포츠 주황, IT과학 보라, 외신 분홍, 기타 회색 */
+.k0{--t:#d93025;--c:#fff}.k1{--t:#1a73e8;--c:#fff}.k2{--t:#188038;--c:#fff}.k3{--t:#fdd835;--c:#202124}.k4{--t:#00838f;--c:#fff}.k5{--t:#795548;--c:#fff}.k6{--t:#ff9800;--c:#202124}.k7{--t:#8430ce;--c:#fff}.k8{--t:#ff9ecb;--c:#202124}.k9{--t:#5f6368;--c:#fff}
+.fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
 .rank li:nth-child(4n+1) .b i{background:light-dark(#aecbfa,#2b4a7d)}.rank li:nth-child(4n+2) .b i{background:light-dark(#f6aea9,#7a3530)}.rank li:nth-child(4n+3) .b i{background:light-dark(#fde293,#6b5a1a)}.rank li:nth-child(4n) .b i{background:light-dark(#a8dab5,#2c5c3a)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-width:1180px;margin-inline:auto;padding:30px 0;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center;width:calc(100% - 2*max(4vw,16px))}.ft .row{margin-left:auto}
@@ -187,7 +188,7 @@ const tagBtns=s=>{const seen={};return`<div class="tags">${arr(s.terms).filter(t
 /* 하단 정보: 빈 칸은 화면에 나오지 않아요. sns 예: [['인스타그램','https://...']] */
 const FOOT={name:'경제소학회',school:'국립공주대학교',logo:'',address:'',contact:'',sns:[]};
 $('#foot').innerHTML=`<div class="ft"><a class="fl" href="#home">${FOOT.logo?`<img src="${esc(FOOT.logo)}" alt="">`:''}<span>${esc(FOOT.name)}</span></a><dl>${[['발행',FOOT.name],['소속',FOOT.school],['주소',FOOT.address],['문의',FOOT.contact]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${FOOT.sns.length?`<div class="row">${FOOT.sns.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join('')}</div>`:''}</div><p>COPYRIGHT © ${new Date().getFullYear()} ${esc(FOOT.name)}. ALL RIGHTS RESERVED.</p>`;
-const fc=f=>'c'+({경제:1,국제:1,'IT과학':1,'IT·과학':1,정치:2,스포츠:2,문화:3,외신:3,사회:4,지역:4}[f]||1);
+const fc=f=>'k'+(FIELDS.includes(f)?FIELDS.indexOf(f):9);
 const meta=s=>(s.field?`<b class="fld ${fc(s.field)}">${esc(s.field)}</b>`:'')+[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
 const item=s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a><div class="meta">${meta(s)}</div><p>${esc(s.body)}</p>${tagBtns(s)}</li>`;
 const rankRows=r=>`<ol class="rank">${r.map((e,i)=>`<li><button data-act="tag" data-k="${esc(e.k)}" aria-pressed="${route()==='tags'&&e.k===tagSel}"><span class="n">${i+1}</span><span class="b"><i style="width:${e.n/r[0].n*100}%"></i><span>${esc(e.name)}</span></span><span>${e.n}건</span></button></li>`).join('')}</ol>`;
