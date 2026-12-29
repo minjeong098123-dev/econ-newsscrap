@@ -82,7 +82,7 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:900px){.day{padding-inline:12px}.day input{font-size:22px}.day .row{gap:0;justify-content:space-between;margin-right:-6px}.day .txt{padding-inline:5px}}@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}.day{padding:12px 14px 20px;gap:4px}.r.term{grid-template-columns:minmax(0,1fr) auto}.r.term textarea{grid-column:1/-1;order:1}.r.org1{grid-template-columns:7em minmax(0,1fr)}.r.org1 button{grid-column:2;justify-self:end}header nav{gap:0 16px}header a.logo{flex:1 0 55%}header a.btn{order:1}header a:not(.logo,.btn){order:2}}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
-<header><nav aria-label="메뉴"><a class="logo" href="#week">경제소학회 뉴스스크랩</a><a href="#week">담당표</a><a href="#scraps">스크랩</a><a href="#tags">해시태그</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
+<header><nav aria-label="메뉴"><a class="logo" href="#week">경제소학회 뉴스스크랩</a><a href="#week">담당표</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
 <main id="view"><div class="band"><p>불러오는 중이에요.</p></div></main>
 <datalist id="names"></datalist>
@@ -160,14 +160,14 @@ function vWeek(){
     <input id="d${d}" data-day="${d}" list="names" value="${esc(n)}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름" autocomplete="off">
     <div class="s">${done.length?done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(''):'<span class="meta">아직 올라온 글이 없어요</span>'}</div>
     <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button>${done.length?'':`<button class="txt" data-act="writeday" data-d="${d}">글쓰기</button>`}</div></div>`}).join('')}</div>
-  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div style="margin-top:24px"><div style="max-width:620px"><p class="w" style="margin-bottom:10px">먼저 회원 이름을 넣으면 랜덤으로 뽑을 수 있어요.</p>${addForm}</div></div>`}</div>
+  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 이름을 넣으면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>
   <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,4).map(item).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요. 제목과 내용만 있어도 올릴 수 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
-  <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">해시태그 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 해시태그로 모여요.</p></div>'}</section></div></div>`;
+  <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 해시태그로 모여요.</p></div>'}</section></div></div>`;
 }
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function draw(){
   if(rolling||!ready('members','weeks','config'))return;
-  const ms=members(),use=useDays();if(!ms.length){$('#newm')?.focus();toast('회원 이름을 먼저 추가해 주세요.');return}
+  const ms=members(),use=useDays();if(!ms.length){toast('회원 메뉴에서 이름을 먼저 추가해 주세요.');return}
   const w=week,had=!!S.weeks[w],old=copy(S.weeks[w]),next=copy(old);let pool=[],last=null;
   for(const d of use){if(!pool.length){pool=shuffle(ms);if(ms.length>1&&pool[0].id===last)pool.push(pool.shift())}const m=pool.shift();last=m.id;next['d'+d]={n:m.name,m:m.id}}
   if(window.site&&!await site.unlock())return;
@@ -184,7 +184,7 @@ async function setDay(w,d,p,msg){
 }
 async function one(d){
   if(rolling||!ready('members','weeks'))return;
-  const ms=members(),w=week,cur=S.weeks[w]||{};if(!ms.length){toast('회원 이름을 먼저 추가해 주세요.');return}
+  const ms=members(),w=week,cur=S.weeks[w]||{};if(!ms.length){toast('회원 메뉴에서 이름을 먼저 추가해 주세요.');return}
   const now=cur['d'+d]?.m,taken=useDays().filter(x=>x!==d).map(x=>cur['d'+x]?.m);
   let c=ms.filter(m=>m.id!==now&&!taken.includes(m.id));if(!c.length)c=ms.filter(m=>m.id!==now);if(!c.length)c=ms;
   const m=c[Math.floor(Math.random()*c.length)];if(window.site&&!await site.unlock())return;await roll([d],ms);
@@ -219,7 +219,7 @@ function vScrap(id){
 /* ---------- 해시태그 ---------- */
 function vTags(){
   const r=ranking(tagDays),sel=ranking(0).find(e=>e.k===tagSel),ids={},list=sel?sel.defs.filter(x=>!ids[x.s.id]&&(ids[x.s.id]=1)).map(x=>x.s):[];
-  return`<div class="band"><div class="head"><h1>많이 올라온 해시태그</h1><div class="row" role="group" aria-label="기간">${[[0,'전체'],[30,'최근 30일'],[7,'최근 7일']].map(([n,l])=>`<button class="chip" data-act="days" data-n="${n}" aria-pressed="${n===tagDays}">${l}</button>`).join('')}</div></div>
+  return`<div class="band"><div class="head"><h1>많이 나온 핵심 용어</h1><div class="row" role="group" aria-label="기간">${[[0,'전체'],[30,'최근 30일'],[7,'최근 7일']].map(([n,l])=>`<button class="chip" data-act="days" data-n="${n}" aria-pressed="${n===tagDays}">${l}</button>`).join('')}</div></div>
   ${r.length||sel?`<div class="two"><div>${r.length?rankRows(r):'<div class="empty"><p>이 기간에는 올라온 용어가 없어요.</p></div>'}</div><div id="tagp">${sel?`<div class="panel"><h2>${esc(sel.name)}</h2><p class="meta">스크랩 ${sel.n}건에 나왔어요</p><dl>${sel.defs.filter(x=>x.d).map(x=>`<div><dd>${esc(x.d)}</dd><div class="meta">${esc(who(x.s.author)||'이름 없음')}, <a href="#scrap-${esc(x.s.id)}">${esc(x.s.title)}</a></div></div>`).join('')||'<p class="meta">아직 적힌 설명이 없어요.</p>'}</dl></div><section style="margin-top:28px"><h2>이 용어가 나온 스크랩</h2><ul class="list">${list.map(item).join('')}</ul></section>`:'<div class="empty"><p>해시태그를 누르면 용어 설명과 그 용어가 나온 스크랩을 볼 수 있어요.</p></div>'}</div></div>`:'<div class="empty"><p>스크랩에 핵심 용어를 적으면 해시태그가 되어 많이 나온 순서로 여기에 모여요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</div>`;
 }
 
