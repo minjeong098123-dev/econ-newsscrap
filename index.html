@@ -102,6 +102,8 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-
 .fl{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}.fl img{height:44px}
 .ft dl{display:grid;gap:6px}.ft dl div{display:flex;gap:12px}.ft dt{font-size:15px;font-weight:500;padding-right:12px;border-right:1px solid var(--line);line-height:1.2;align-self:center}
 footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line);text-align:center;font-size:13px;padding:14px 16px}
+.tier{grid-template-columns:repeat(2,minmax(0,1fr))}.tier section+section{margin-top:0}.tier .head{margin-bottom:6px}.mem .nm{font-weight:600;font-size:17px;padding:8px 0}.mem li{min-height:60px}@media(max-width:820px){.tier{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.mem li{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}.mem li>:first-child{grid-column:1/-1}}
+@media(min-width:821px){main{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column}main>.hero{flex:1;display:flex;flex-direction:column;justify-content:center}main>.hero>*{width:100%}main>.hero .days{min-height:44vh}}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members" id="me">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
@@ -151,7 +153,7 @@ const label=t=>'#'+String(t??'').replace(/^[#\s]+/,'').replace(/\s+/g,'');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const arr=x=>Array.isArray(x)?x:[];
 
-const S={members:{},weeks:{},scraps:{},config:{}},live={};
+const S={members:{},full:{},weeks:{},scraps:{},config:{}},live={};
 let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',field='',writer='',form=null,preset={},drafts={},rolling=false,dirty=false,state='load';
 
 /* ---------- 데이터 ---------- */
@@ -159,6 +161,8 @@ const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
 const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s?.uid&&s.uid===site.uid();
 const self=()=>gate()&&site.uid()?members().find(m=>m.uid===site.uid()):null;let back='';
+/* 정회원: full 명단에 계정 번호가 있는 회원 */
+const isFull=m=>!gate()||!!m?.uid&&!!S.full[m.uid],fulls=()=>members().filter(isFull);
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
 const scraps=()=>Object.entries(S.scraps).map(([id,s])=>({id,...s})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 const useDays=()=>{const d=arr(S.config.main?.days);return d.length?d:[1,2,3,4,5]};
@@ -187,7 +191,7 @@ const fc=f=>'c'+({경제:1,국제:1,'IT과학':1,'IT·과학':1,정치:2,스포�
 const meta=s=>(s.field?`<b class="fld ${fc(s.field)}">${esc(s.field)}</b>`:'')+[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
 const item=s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a><div class="meta">${meta(s)}</div><p>${esc(s.body)}</p>${tagBtns(s)}</li>`;
 const rankRows=r=>`<ol class="rank">${r.map((e,i)=>`<li><button data-act="tag" data-k="${esc(e.k)}" aria-pressed="${route()==='tags'&&e.k===tagSel}"><span class="n">${i+1}</span><span class="b"><i style="width:${e.n/r[0].n*100}%"></i><span>${esc(e.name)}</span></span><span>${e.n}건</span></button></li>`).join('')}</ol>`;
-const addForm=`<form id="addm" class="w"><label for="newm">회원 이름 추가</label><div class="add" style="margin-top:5px"><input id="newm" placeholder="쉼표로 구분하면 여러 명을 한 번에 넣어요" autocomplete="off"><button class="main">추가</button></div></form>`;
+
 
 /* ---------- 홈 ---------- */
 function vHome(){
@@ -203,7 +207,7 @@ function vHome(){
 
 /* ---------- 담당표 ---------- */
 function vWeek(){
-  const w=S.weeks[week]||{},today=iso(new Date()),end=iso(day(week,6)),use=useDays(),all=scraps(),ms=members();
+  const w=S.weeks[week]||{},today=iso(new Date()),end=iso(day(week,6)),use=useDays(),all=scraps(),ms=fulls();
   const cur=week===monday(new Date()),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
   return`<div class="hero band"><div class="top"><div><h1>${cur?'이번 주 뉴스스크랩 담당':'뉴스스크랩 담당'}</h1><p>${nice(week)}부터 ${nice(end)}까지</p></div>
   <div class="row"><button class="ghost" data-act="move" data-n="-7">지난주</button>${cur?'':'<button class="ghost" data-act="now">이번 주로</button>'}<button class="ghost" data-act="move" data-n="7">다음 주</button><button class="main w" data-act="draw">랜덤으로 뽑기</button></div></div>
@@ -212,12 +216,12 @@ function vWeek(){
     <input id="d${d}" data-day="${d}" list="names" value="${esc(n)}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름" autocomplete="off">
     <div class="s">${done.length?done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(''):'<span class="meta">아직 올라온 글이 없어요</span>'}</div>
     <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button><button class="txt" data-act="writeday" data-d="${d}">글쓰기</button></div></div>`}).join('')}</div>
-  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 이름을 넣으면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>`;
+  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 정회원이 생기면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>`;
 }
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function draw(){
   if(rolling||!ready('members','weeks','config'))return;
-  const ms=members(),use=useDays();if(!ms.length){toast('회원 메뉴에서 이름을 먼저 추가해 주세요.');return}
+  const ms=fulls(),use=useDays();if(!ms.length){toast('정회원이 있어야 뽑을 수 있어요.');return}
   const w=week,had=!!S.weeks[w],old=copy(S.weeks[w]),next=copy(old);let pool=[],last=null;
   for(const d of use){if(!pool.length){pool=shuffle(ms);if(ms.length>1&&pool[0].id===last)pool.push(pool.shift())}const m=pool.shift();last=m.id;next['d'+d]={n:m.name,m:m.id}}
   if(window.site&&!await site.unlock())return;
@@ -234,7 +238,7 @@ async function setDay(w,d,p,msg){
 }
 async function one(d){
   if(rolling||!ready('members','weeks'))return;
-  const ms=members(),w=week,cur=S.weeks[w]||{};if(!ms.length){toast('회원 메뉴에서 이름을 먼저 추가해 주세요.');return}
+  const ms=fulls(),w=week,cur=S.weeks[w]||{};if(!ms.length){toast('정회원이 있어야 뽑을 수 있어요.');return}
   const now=cur['d'+d]?.m,taken=useDays().filter(x=>x!==d).map(x=>cur['d'+x]?.m);
   let c=ms.filter(m=>m.id!==now&&!taken.includes(m.id));if(!c.length)c=ms.filter(m=>m.id!==now);if(!c.length)c=ms;
   const m=c[Math.floor(Math.random()*c.length)];if(window.site&&!await site.unlock())return;await roll([d],ms);
@@ -278,16 +282,17 @@ function vTags(){
 /* ---------- 로그인과 가입 ---------- */
 function vJoin(){
   if(!gate())return'';
-  const m=self(),free=members().filter(x=>!x.uid),box=h=>`<section class="join">${h}</section>`;
-  if(!site.uid())return box(`<h2>로그인 / 회원가입</h2><p>Google 계정으로 시작해요. 처음이면 이름만 정하면 가입이 끝나요. 읽기만 할 때는 로그인하지 않아도 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
-  if(m)return box(`<h2>${esc(m.name)} 님, 반가워요</h2><p>가입이 끝났어요. 글을 쓰면 이 이름으로 올라가요.</p><div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div><p class="hint">이름은 아래 목록에서 고칠 수 있어요.</p>`);
-  return box(`<h2>회원가입</h2>${free.length?`<h3>본인 이름을 골라 주세요</h3><div class="row">${free.map(x=>`<button class="chip" data-act="claim" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}<form id="joinf"><label for="joinn">${free.length?'목록에 없으면 이름을 적어 주세요':'이름을 적어 주세요'}</label><div class="add" style="margin-top:5px"><input id="joinn" autocomplete="name" maxlength="20" placeholder="예: 김가영"><button class="main">가입하기</button></div></form><p class="hint">이 이름이 회원 목록과 글쓴이에 나와요. <button type="button" class="txt" data-act="logout">다른 계정으로 로그인</button></p>`);
+  const m=self(),box=h=>`<section class="join">${h}</section>`;
+  if(!site.uid())return box(`<h2>로그인 / 회원가입</h2><p>Google 계정으로 로그인하고 이름만 적으면 준회원으로 가입돼요. 정회원이 수락하면 정회원이 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">읽기만 할 때는 로그인하지 않아도 돼요. Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
+  if(m)return box(`<h2>${esc(m.name)} 님은 ${isFull(m)?'정회원':'준회원'}이에요</h2><p>${isFull(m)?'글을 쓰고, 준회원을 정회원으로 수락할 수 있어요.':'글을 쓸 수 있어요. 정회원 한 명이 수락하면 정회원이 되고 담당 뽑기에도 들어가요.'}</p><div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div>`);
+  return box(`<h2>회원가입</h2><form id="joinf"><label for="joinn">이름을 적어 주세요</label><div class="add" style="margin-top:5px"><input id="joinn" autocomplete="name" maxlength="20" placeholder="예: 김가영"><button class="main">가입하기</button></div></form><p class="hint">준회원으로 가입돼요. 이 이름이 회원 목록과 글쓴이에 나와요. <button type="button" class="txt" data-act="logout">다른 계정으로 로그인</button></p>`);
 }
-async function joinAs(id,name){
+async function joinAs(name){
   if(!ready('members')||self())return;
-  if(!id){if(!name){toast('이름을 적어 주세요.');return}const x=members().find(m=>m.name===name);if(x?.uid){toast('이미 가입한 이름이에요. 구분할 수 있게 다르게 적어 주세요.');return}if(x)id=x.id}
-  const uid_=site.uid(),ok=await save(()=>id?db.doc('members/'+id).update({uid:uid_}):db.doc('members/'+uid()).set({name,at:Date.now(),uid:uid_}),'가입했어요. 반가워요!');
-  if(!ok)return;document.activeElement?.blur();
+  if(!name){toast('이름을 적어 주세요.');return}
+  if(members().some(m=>m.name===name)){toast('이미 있는 이름이에요. 구분할 수 있게 다르게 적어 주세요.');return}
+  const u=site.uid();if(!await save(()=>db.doc('members/'+u).set({name,at:Date.now(),uid:u}),'준회원으로 가입했어요. 반가워요!'))return;
+  document.activeElement?.blur();
   if(back){const b=back;back='';location.hash=b}else render()
 }
 
@@ -306,9 +311,11 @@ function vMember(id){
   ${l.length?`<ul class="list">${l.map(item).join('')}</ul>`:'<div class="empty"><p>아직 쓴 글이 없어요.</p></div>'}</div>`;
 }
 function vMembers(){
-  const ms=members(),duty={};
+  const ms=members(),duty={},u=gate()?site.uid():'',boss=!!u&&isFull(self());
   for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
-  return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div>${vJoin()}<div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"${gate()&&m.uid&&m.uid!==site.uid()?' readonly title="가입한 회원은 본인만 이름을 고칠 수 있어요"':''}><span class="meta">${m.uid?'<b class="fld">가입함</b>':''}담당 ${duty[m.id]||0}회 <a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px"><b>글 보기</b>를 누르면 그 회원이 쓴 글만 모아 볼 수 있어요. 가입한 회원의 이름은 본인만 고칠 수 있어요. 이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
+  const row=m=>{const mine=!!u&&m.uid===u;return`<li>${mine?`<input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="내 이름" autocomplete="off">`:`<b class="nm">${esc(m.name)}</b>`}<span class="meta">${isFull(m)?`담당 ${duty[m.id]||0}회 `:''}<a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><span class="row">${boss&&!isFull(m)?`<button class="main" data-act="accept" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님을 정회원으로 수락">정회원으로 수락</button>`:''}${mine||boss?`<button class="txt del" data-act="delm" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님 ${mine?'탈퇴':'빼기'}">${mine?'탈퇴':'빼기'}</button>`:''}</span></li>`};
+  const part=(h,l,empty)=>`<section><div class="head"><h2>${h}</h2><span class="meta">${l.length}명</span></div>${l.length?`<ul class="mem">${l.map(row).join('')}</ul>`:`<div class="empty"><p>${empty}</p></div>`}</section>`;
+  return`<div class="band"><div class="head"><h1>회원</h1></div>${vJoin()}<div class="two tier">${part('정회원',ms.filter(isFull),'아직 정회원이 없어요.')}${part('준회원',ms.filter(m=>!isFull(m)),'지금은 준회원이 없어요.')}</div><p class="hint" style="margin-top:20px">담당 뽑기는 정회원 중에서 해요. 이름은 본인만 고칠 수 있고, 회원 빼기는 정회원만 할 수 있어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div>`;
 }
 
 /* ---------- 쓰기 ---------- */
@@ -365,7 +372,6 @@ async function submit(){
 const route=()=>location.hash.slice(1)||'home';
 let shownRoute='';
 function render(){
-  if(gate()){const m=self(),e=$('#me');e.textContent=m?'회원':site.uid()?'가입하기':'로그인·회원'}
   const r=route(),isForm=r==='write'||r.startsWith('edit-'),v=$('#view');
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
@@ -378,16 +384,8 @@ function render(){
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
 const note=m=>{const n=$('#note');n.textContent=m||'';n.hidden=!m};
 
-async function addMembers(){
-  if(!ready('members'))return;
-  const e=$('#newm'),have=new Set(members().map(m=>m.name)),ns=[...new Set(e.value.split(/[,\n、]/).map(x=>x.trim()).filter(Boolean))].filter(n=>!have.has(n));
-  if(!ns.length){toast(e.value.trim()?'이미 있는 이름이에요.':'이름을 적어 주세요.');return}
-  const at=Date.now();let done=0;
-  for(const n of ns){if(!await save(()=>db.doc('members/'+uid()).set({name:n,at:at+done})))break;done++}
-  if(done===ns.length){e.value='';e.blur();toast(`${done}명을 추가했어요.`);render()}
-}
 const acts={
-  claim:b=>joinAs(b.dataset.id),
+  accept:b=>{const m=S.members[b.dataset.id],u=m?.uid;if(!u||!isFull(self()))return;save(()=>db.doc('full/'+u).set({by:site.uid(),at:Date.now()}),`${m.name} 님을 정회원으로 수락했어요.`,()=>save(()=>db.doc('full/'+u).delete(),'되돌렸어요.'))},
   login:async()=>{const m=await site.login();if(m){toast(m);return}if(live.members&&!self()){if(!/^(join|members)$/.test(route())){back=route();location.hash='members'}else render();return}if(/^(join|members)$/.test(route())){render();return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
   logout:()=>{back='';site.logout()},
   tag:b=>{tagSel=b.dataset.k;if(route()==='tags'){render();if(innerWidth<=820)$('#tagp')?.scrollIntoView()}else location.hash='tags'},
@@ -402,10 +400,10 @@ const acts={
   rm:b=>{b.closest('.r').remove();keep()},
   drop:b=>{const id=form.id;if(!id&&!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 비울까요? 한 번 더 누르기';return}forget(id);form=null;shownRoute='';if(id)location.hash='scrap-'+id;else render()},
   del:async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르기';return}const id=b.dataset.id,old=copy(S.scraps[id]);if(await save(()=>db.doc('scraps/'+id).delete(),'글을 지웠어요.',()=>save(()=>db.doc('scraps/'+id).set(old),'되돌렸어요.')))location.hash='scraps'},
-  delm:b=>{const id=b.dataset.id,old=copy(S.members[id]);if(gate()&&old.uid){if(!site.uid()){toast('가입한 회원을 빼려면 먼저 로그인해 주세요.');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 뺄까요?';return}save(()=>db.doc('members/'+id).delete(),`${old.name} 님을 뺐어요.`);return}save(()=>db.doc('members/'+id).delete(),`${old.name} 님을 뺐어요.`,()=>save(()=>db.doc('members/'+id).set(old),'되돌렸어요.'))}
+  delm:b=>{const id=b.dataset.id,m=S.members[id];if(!m)return;const full=isFull(m);if(full&&fulls().length<2){toast('정회원이 한 명뿐이라 뺄 수 없어요. 다른 회원을 먼저 정회원으로 수락해 주세요.');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 뺄까요?';return}save(()=>{const x=db.batch();x.delete(db.doc('members/'+id));if(full)x.delete(db.doc('full/'+m.uid));return x.commit()},`${m.name} 님을 뺐어요.`)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='addm')addMembers();if(e.target.id==='joinf')joinAs('',$('#joinn').value.replace(/\s+/g,' ').trim());if(e.target.id==='wf')submit()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='joinf')joinAs($('#joinn').value.replace(/\s+/g,' ').trim());if(e.target.id==='wf')submit()});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=listHtml()}else if(e.target.closest('#wf'))keep()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(e.target.matches('.day input,.mem input'))e.target.blur();else if(e.target.matches('#wf input'))e.preventDefault()}});
 document.addEventListener('change',e=>{
