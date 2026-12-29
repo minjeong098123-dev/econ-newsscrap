@@ -94,8 +94,8 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 .join{display:grid;gap:12px;justify-items:start;padding:22px;margin-bottom:32px;border-radius:12px;background:light-dark(#e8f0fe,#1d2738)}.join form{width:100%;max-width:560px}.join .hint{margin:0}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}
-/* 분야 색: 정치 빨강, 경제 파랑, 사회 초록, 문화 노랑, 국제 청록, 지역 갈색, 스포츠 주황, IT과학 보라, 외신 분홍, 기타 회색 */
-.k0{--t:#d93025;--c:#fff}.k1{--t:#1a73e8;--c:#fff}.k2{--t:#188038;--c:#fff}.k3{--t:#fdd835;--c:#202124}.k4{--t:#00838f;--c:#fff}.k5{--t:#795548;--c:#fff}.k6{--t:#ff9800;--c:#202124}.k7{--t:#8430ce;--c:#fff}.k8{--t:#ff9ecb;--c:#202124}.k9{--t:#5f6368;--c:#fff}
+/* 분야 색: 정치 코랄, 경제 하늘, 사회 연두, 문화 연노랑, 국제 민트, 지역 베이지, 스포츠 살구, IT과학 연보라, 외신 연분홍, 기타 연회색 */
+.k0{--t:#ffb0a1;--c:#202124}.k1{--t:#b1d2ff;--c:#202124}.k2{--t:#b9e4ae;--c:#202124}.k3{--t:#fff0a0;--c:#202124}.k4{--t:#9fe5da;--c:#202124}.k5{--t:#d9c3aa;--c:#202124}.k6{--t:#ffcd94;--c:#202124}.k7{--t:#d3bdfa;--c:#202124}.k8{--t:#ffc6ea;--c:#202124}.k9{--t:#dadde3;--c:#202124}
 .fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
 .rank li:nth-child(4n+1) .b i{background:light-dark(#aecbfa,#2b4a7d)}.rank li:nth-child(4n+2) .b i{background:light-dark(#f6aea9,#7a3530)}.rank li:nth-child(4n+3) .b i{background:light-dark(#fde293,#6b5a1a)}.rank li:nth-child(4n) .b i{background:light-dark(#a8dab5,#2c5c3a)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
@@ -105,6 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-
 footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line);text-align:center;font-size:13px;padding:14px 16px}
 .tier{grid-template-columns:repeat(2,minmax(0,1fr))}.tier section+section{margin-top:0}.tier .head{margin-bottom:6px}.mem .nm{font-weight:600;font-size:17px;padding:8px 0}.mem li{min-height:60px}@media(max-width:820px){.tier{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.mem li{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}.mem li>:first-child{grid-column:1/-1}}
 @media(min-width:821px){main{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column}main>.hero{flex:1;display:flex;flex-direction:column;justify-content:center}main>.hero>*{width:100%}main>.hero .days{min-height:44vh}}
+.quit{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px;max-width:640px}.join>.txt{padding-left:0;color:var(--sub);text-decoration:underline}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members" id="me">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
@@ -161,7 +162,7 @@ let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',field='',wr
 const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
 const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s?.uid&&s.uid===site.uid();
-const self=()=>gate()&&site.uid()?members().find(m=>m.uid===site.uid()):null;let back='';
+const self=()=>gate()&&site.uid()?members().find(m=>m.uid===site.uid()):null;let back='',quit=false;
 /* 정회원: full 명단에 계정 번호가 있는 회원 */
 const isFull=m=>!gate()||!!m?.uid&&!!S.full[m.uid],fulls=()=>members().filter(isFull);
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
@@ -285,7 +286,7 @@ function vJoin(){
   if(!gate())return'';
   const m=self(),box=h=>`<section class="join">${h}</section>`;
   if(!site.uid())return box(`<h2>로그인 / 회원가입</h2><p>Google 계정으로 로그인하고 이름만 적으면 준회원으로 가입돼요. 정회원이 수락하면 정회원이 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">읽기만 할 때는 로그인하지 않아도 돼요. Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
-  if(m)return box(`<h2>${esc(m.name)} 님은 ${isFull(m)?'정회원':'준회원'}이에요</h2><p>${isFull(m)?'글을 쓰고, 준회원을 정회원으로 수락할 수 있어요.':'글을 쓸 수 있어요. 정회원 한 명이 수락하면 정회원이 되고 담당 뽑기에도 들어가요.'}</p><div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div>`);
+  if(m)return box(`<h2>${esc(m.name)} 님은 ${isFull(m)?'정회원':'준회원'}이에요</h2>${isFull(m)?'':'<p>정회원 한 명이 수락하면 정회원이 되고 담당 뽑기에도 들어가요.</p>'}<div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div>${quit?`<div class="quit" role="group" aria-label="회원탈퇴 확인"><p><b>정말 탈퇴할까요?</b> 회원 목록에서 빠지고 로그아웃돼요. 쓴 글은 남으니, 지우고 싶은 글이 있으면 탈퇴하기 전에 먼저 지워 주세요.</p><div class="row"><button class="del" data-act="quityes">탈퇴하기</button><button data-act="quitno">취소</button></div></div>`:`<button class="txt" data-act="quit">회원탈퇴</button>`}`);
   return box(`<h2>회원가입</h2><form id="joinf"><label for="joinn">이름을 적어 주세요</label><div class="add" style="margin-top:5px"><input id="joinn" autocomplete="name" maxlength="20" placeholder="예: 김가영"><button class="main">가입하기</button></div></form><p class="hint">준회원으로 가입돼요. 이 이름이 회원 목록과 글쓴이에 나와요. <button type="button" class="txt" data-act="logout">다른 계정으로 로그인</button></p>`);
 }
 async function joinAs(name){
@@ -314,9 +315,9 @@ function vMember(id){
 function vMembers(){
   const ms=members(),duty={},u=gate()?site.uid():'',boss=!!u&&isFull(self());
   for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
-  const row=m=>{const mine=!!u&&m.uid===u;return`<li>${mine?`<input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="내 이름" autocomplete="off">`:`<b class="nm">${esc(m.name)}</b>`}<span class="meta">${isFull(m)?`담당 ${duty[m.id]||0}회 `:''}<a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><span class="row">${boss&&!isFull(m)?`<button class="main" data-act="accept" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님을 정회원으로 수락">정회원으로 수락</button>`:''}${mine||boss?`<button class="txt del" data-act="delm" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님 ${mine?'탈퇴':'빼기'}">${mine?'탈퇴':'빼기'}</button>`:''}</span></li>`};
+  const row=m=>{const mine=!!u&&m.uid===u;return`<li>${mine?`<input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="내 이름" autocomplete="off">`:`<b class="nm">${esc(m.name)}</b>`}<span class="meta">${isFull(m)?`담당 ${duty[m.id]||0}회 `:''}<a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><span class="row">${boss&&!isFull(m)?`<button class="main" data-act="accept" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님을 정회원으로 수락">정회원으로 수락</button>`:''}</span></li>`};
   const part=(h,l,empty)=>`<section><div class="head"><h2>${h}</h2><span class="meta">${l.length}명</span></div>${l.length?`<ul class="mem">${l.map(row).join('')}</ul>`:`<div class="empty"><p>${empty}</p></div>`}</section>`;
-  return`<div class="band"><div class="head"><h1>회원</h1></div>${vJoin()}<div class="two tier">${part('정회원',ms.filter(isFull),'아직 정회원이 없어요.')}${part('준회원',ms.filter(m=>!isFull(m)),'지금은 준회원이 없어요.')}</div><p class="hint" style="margin-top:20px">담당 뽑기는 정회원 중에서 해요. 이름은 본인만 고칠 수 있고, 회원 빼기는 정회원만 할 수 있어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div>`;
+  return`<div class="band"><div class="head"><h1>회원</h1></div>${vJoin()}<div class="two tier">${part('정회원',ms.filter(isFull),'아직 정회원이 없어요.')}${part('준회원',ms.filter(m=>!isFull(m)),'지금은 준회원이 없어요.')}</div></div>`;
 }
 
 /* ---------- 쓰기 ---------- */
@@ -376,7 +377,7 @@ function render(){
   const r=route(),isForm=r==='write'||r.startsWith('edit-'),v=$('#view');
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
-  dirty=false;const fresh=r!==shownRoute;shownRoute=r;if(!isForm)form=null;
+  dirty=false;const fresh=r!==shownRoute;if(fresh)quit=false;shownRoute=r;if(!isForm)form=null;
   $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')||r==='join'?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
   else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'||r==='join'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
@@ -388,7 +389,7 @@ const note=m=>{const n=$('#note');n.textContent=m||'';n.hidden=!m};
 const acts={
   accept:b=>{const m=S.members[b.dataset.id],u=m?.uid;if(!u||!isFull(self()))return;save(()=>db.doc('full/'+u).set({by:site.uid(),at:Date.now()}),`${m.name} 님을 정회원으로 수락했어요.`,()=>save(()=>db.doc('full/'+u).delete(),'되돌렸어요.'))},
   login:async()=>{const m=await site.login();if(m){toast(m);return}if(live.members&&!self()){if(!/^(join|members)$/.test(route())){back=route();location.hash='members'}else render();return}if(/^(join|members)$/.test(route())){render();return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
-  logout:()=>{back='';site.logout()},
+  logout:()=>{quit=false;back='';site.logout()},
   tag:b=>{tagSel=b.dataset.k;if(route()==='tags'){render();if(innerWidth<=820)$('#tagp')?.scrollIntoView()}else location.hash='tags'},
   move:b=>{week=iso(day(week,+b.dataset.n));render()},now:()=>{week=monday(new Date());render()},
   draw,one:b=>one(+b.dataset.d),
@@ -401,7 +402,9 @@ const acts={
   rm:b=>{b.closest('.r').remove();keep()},
   drop:b=>{const id=form.id;if(!id&&!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 비울까요? 한 번 더 누르기';return}forget(id);form=null;shownRoute='';if(id)location.hash='scrap-'+id;else render()},
   del:async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르기';return}const id=b.dataset.id,old=copy(S.scraps[id]);if(await save(()=>db.doc('scraps/'+id).delete(),'글을 지웠어요.',()=>save(()=>db.doc('scraps/'+id).set(old),'되돌렸어요.')))location.hash='scraps'},
-  delm:b=>{const id=b.dataset.id,m=S.members[id];if(!m)return;const full=isFull(m);if(full&&fulls().length<2){toast('정회원이 한 명뿐이라 뺄 수 없어요. 다른 회원을 먼저 정회원으로 수락해 주세요.');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 뺄까요?';return}save(()=>{const x=db.batch();x.delete(db.doc('members/'+id));if(full)x.delete(db.doc('full/'+m.uid));return x.commit()},`${m.name} 님을 뺐어요.`)}
+  quit:()=>{const m=self();if(!m)return;if(isFull(m)&&fulls().length<2){toast('정회원이 한 명뿐이라 탈퇴할 수 없어요. 다른 회원을 먼저 정회원으로 수락해 주세요.');return}quit=true;render();$('[data-act=quitno]')?.focus()},
+  quitno:()=>{quit=false;render()},
+  quityes:async()=>{const m=self();if(!m)return;if(isFull(m)&&fulls().length<2){quit=false;render();toast('정회원이 한 명뿐이라 탈퇴할 수 없어요.');return}if(!await save(()=>{const x=db.batch();x.delete(db.doc('members/'+m.id));if(isFull(m))x.delete(db.doc('full/'+m.uid));return x.commit()},'탈퇴했어요. 그동안 고마웠어요.'))return;quit=false;back='';await site.logout();render()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='joinf')joinAs($('#joinn').value.replace(/\s+/g,' ').trim());if(e.target.id==='wf')submit()});
@@ -439,4 +442,17 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({week,tag:tagSel,...(form&&$('#wf')?{id:form.id,form:collect()}:{})}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
-</script></body></html>
+</script><script>
+{
+const cur='65b3bba3934e';
+const check=async()=>{try{
+  if(document.hidden)return;
+  const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
+  const v=/const cur='([0-9a-f]{12})'/.exec(await r.text())?.[1];
+  if(!v||v===cur||document.querySelector('#wf')||document.activeElement?.matches('input,textarea,select')||sessionStorage.getItem('up')===v)return;
+  sessionStorage.setItem('up',v);location.reload();
+}catch{}};
+document.addEventListener('visibilitychange',check);check();setInterval(check,300000);
+}
+</script>
+</body></html>
