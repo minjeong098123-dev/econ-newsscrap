@@ -93,7 +93,7 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
-<header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#week">담당표</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
+<header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
 <main id="view"><div class="band"><p>불러오는 중이에요.</p></div></main>
 <datalist id="names"></datalist>
@@ -182,7 +182,7 @@ function vWeek(){
     return`<div class="day${date===today?' today':''}"><div class="d"><b>${WD[d-1]}</b><span>${day(date).getMonth()+1}.${day(date).getDate()}${date===today?' 오늘':''}</span></div>
     <input id="d${d}" data-day="${d}" list="names" value="${esc(n)}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름" autocomplete="off">
     <div class="s">${done.length?done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(''):'<span class="meta">아직 올라온 글이 없어요</span>'}</div>
-    <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button>${done.length?'':`<button class="txt" data-act="writeday" data-d="${d}">글쓰기</button>`}</div></div>`}).join('')}</div>
+    <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button><button class="txt" data-act="writeday" data-d="${d}">글쓰기</button></div></div>`}).join('')}</div>
   ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 이름을 넣으면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>
   <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,4).map(item).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
   <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 해시태그로 모여요.</p></div>'}</section></div></div>`;
