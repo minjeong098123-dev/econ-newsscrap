@@ -85,7 +85,7 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 .hm h1{font-size:clamp(25px,3vw,32px)}.hm h1 mark{padding:0 7px}
 .wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid #ffffff55;border-radius:8px;overflow:hidden}
 .wk li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:8px 14px}.wk li+li{border-left:1px solid #ffffff55}
-.wk span{font-weight:600}.wk small{font-size:13px;margin-left:auto}.wk .on{background:#fff;color:var(--dark)}
+.wk span{font-weight:600}.wk small{font-size:13px;margin-left:auto}.wk small a{color:inherit;display:inline-block;padding:6px 0;margin:-6px 0}.wk .on{background:#fff;color:var(--dark)}
 .hv .band+.band{padding-block:30px 48px}.hv h2{font-size:22px}.hv .two .head{margin-bottom:10px}
 .hv .list li{padding:0}.hv .list .t{display:flex;gap:12px;align-items:baseline;padding:14px 0;font-size:clamp(20px,2vw,23px);line-height:1.4}
 .hv .list .f{flex:none;min-width:58px;padding:2px 8px;border-radius:6px;background:light-dark(#e6ebff,#26315c);color:var(--link);font-size:15px;font-weight:600;letter-spacing:0;text-align:center;text-decoration:none}
@@ -168,7 +168,7 @@ function vHome(){
   const title=name?`오늘 담당은 <mark>${esc(name)}</mark> 님이에요`:use.includes(n)?'오늘 담당이 아직 없어요':'오늘은 스크랩을 쉬는 날이에요';
   return`<div class="hv"><div class="hero band"><div class="hm"><div><p>${nice(today)}</p><h1>${title}</h1>
   <div class="row">${name||!use.includes(n)?`<button class="main w" data-act="today">${done.length?'스크랩 더 쓰기':'오늘 스크랩 쓰기'}</button><a class="btn ghost" href="#week">담당표 보기</a>`:'<a class="btn main" href="#week">담당표에서 뽑기</a>'}</div></div>
-  <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${c?`${c}개 올렸어요`:''}</small></li>`}).join('')}</ul></div></div>
+  <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${c?`<a href="#day-${k}" aria-label="${nice(k)}에 올린 글 ${c}개 보기">${c}개 올렸어요</a>`:''}</small></li>`}).join('')}</ul></div></div>
   <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,8).map(s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${s.field?`<span class="f">${esc(s.field)}</span> `:''}<span>${esc(s.title)}</span></a></li>`).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
   <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 모여요.</p></div>'}</section></div></div></div>`;
 }
@@ -177,7 +177,6 @@ function vHome(){
 function vWeek(){
   const w=S.weeks[week]||{},today=iso(new Date()),end=iso(day(week,6)),use=useDays(),all=scraps(),ms=members();
   const cur=week===monday(new Date()),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
-  const top=ranking(0).slice(0,6);
   return`<div class="hero band"><div class="top"><div><h1>${cur?'이번 주 뉴스스크랩 담당':'뉴스스크랩 담당'}</h1><p>${nice(week)}부터 ${nice(end)}까지</p></div>
   <div class="row"><button class="ghost" data-act="move" data-n="-7">지난주</button>${cur?'':'<button class="ghost" data-act="now">이번 주로</button>'}<button class="ghost" data-act="move" data-n="7">다음 주</button><button class="main w" data-act="draw">랜덤으로 뽑기</button></div></div>
   <div class="days">${shown.map(d=>{const date=iso(day(week,d-1)),p=w['d'+d],n=who(p),done=all.filter(s=>s.date===date);
@@ -185,9 +184,7 @@ function vWeek(){
     <input id="d${d}" data-day="${d}" list="names" value="${esc(n)}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름" autocomplete="off">
     <div class="s">${done.length?done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(''):'<span class="meta">아직 올라온 글이 없어요</span>'}</div>
     <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button><button class="txt" data-act="writeday" data-d="${d}">글쓰기</button></div></div>`}).join('')}</div>
-  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 이름을 넣으면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>
-  <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,4).map(item).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
-  <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 해시태그로 모여요.</p></div>'}</section></div></div>`;
+  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 이름을 넣으면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>`;
 }
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function draw(){
@@ -252,6 +249,10 @@ function vTags(){
 
 /* ---------- 회원 ---------- */
 const by=m=>scraps().filter(s=>s.author?.m?s.author.m===m.id:who(s.author)===m.name);
+function vDay(d){
+  const l=scraps().filter(s=>s.date===d);
+  return`<div class="band"><p style="margin-bottom:10px"><a href="#home">홈으로</a></p><div class="head"><h1>${nice(d)||'이 날'}에 올린 글</h1><span class="meta">모두 ${l.length}건</span></div>${l.length?`<ul class="list">${l.map(item).join('')}</ul>`:'<div class="empty"><p>이 날 올라온 글이 없어요.</p></div>'}</div>`;
+}
 function vMember(id){
   const ms=members(),m=ms.find(x=>x.id===id);
   if(!m)return'<div class="band"><div class="empty"><p>이 회원을 찾을 수 없어요. 회원 목록에서 빠졌을 수 있어요.</p><a class="btn" href="#members">회원 목록</a></div></div>';
@@ -318,9 +319,9 @@ function render(){
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
   dirty=false;const fresh=r!==shownRoute;shownRoute=r;if(!isForm)form=null;
-  $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')?'scraps':r.startsWith('member')?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
-  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r==='week'?vWeek():vHome();
+  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
   if(fresh)scrollTo(0,0);
 }
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
