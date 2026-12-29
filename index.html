@@ -181,8 +181,8 @@ const copy=x=>JSON.parse(JSON.stringify(x??{}));
 /* ---------- 화면 조각 ---------- */
 const tagBtns=s=>{const seen={};return`<div class="tags">${arr(s.terms).filter(t=>key(t.t)&&!seen[key(t.t)]&&(seen[key(t.t)]=1)).map(t=>`<button class="tag" data-act="tag" data-k="${esc(key(t.t))}">${esc(label(t.t))}</button>`).join('')}</div>`};
 /* 하단 정보: 빈 칸은 화면에 나오지 않아요. sns 예: [['인스타그램','https://...']] */
-const FOOT={name:'경제소학회',logo:'',address:'',contact:'',sns:[]};
-$('#foot').innerHTML=`<div class="ft"><a class="fl" href="#home">${FOOT.logo?`<img src="${esc(FOOT.logo)}" alt="">`:''}<span>${esc(FOOT.name)}</span></a><dl>${[['발행',FOOT.name],['주소',FOOT.address],['문의',FOOT.contact]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${FOOT.sns.length?`<div class="row">${FOOT.sns.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join('')}</div>`:''}</div><p>COPYRIGHT © ${new Date().getFullYear()} ${esc(FOOT.name)}. ALL RIGHTS RESERVED.</p>`;
+const FOOT={name:'경제소학회',school:'국립공주대학교',logo:'',address:'',contact:'',sns:[]};
+$('#foot').innerHTML=`<div class="ft"><a class="fl" href="#home">${FOOT.logo?`<img src="${esc(FOOT.logo)}" alt="">`:''}<span>${esc(FOOT.name)}</span></a><dl>${[['발행',FOOT.name],['소속',FOOT.school],['주소',FOOT.address],['문의',FOOT.contact]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${FOOT.sns.length?`<div class="row">${FOOT.sns.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join('')}</div>`:''}</div><p>COPYRIGHT © ${new Date().getFullYear()} ${esc(FOOT.name)}. ALL RIGHTS RESERVED.</p>`;
 const fc=f=>'c'+({경제:1,국제:1,'IT과학':1,'IT·과학':1,정치:2,스포츠:2,문화:3,외신:3,사회:4,지역:4}[f]||1);
 const meta=s=>(s.field?`<b class="fld ${fc(s.field)}">${esc(s.field)}</b>`:'')+[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
 const item=s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a><div class="meta">${meta(s)}</div><p>${esc(s.body)}</p>${tagBtns(s)}</li>`;
