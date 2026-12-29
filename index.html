@@ -81,12 +81,17 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 .ro .w{display:none!important}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:900px){.day{padding-inline:12px}.day input{font-size:22px}.day .row{gap:0;justify-content:space-between;margin-right:-6px}.day .txt{padding-inline:5px}}@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}.day{padding:12px 14px 20px;gap:4px}.r.term{grid-template-columns:minmax(0,1fr) auto}.r.term textarea{grid-column:1/-1;order:1}.r.org1{grid-template-columns:7em minmax(0,1fr)}.r.org1 button{grid-column:2;justify-self:end}header nav{gap:0 16px}header a.logo{flex:1 0 55%}header a.btn{order:1}header a:not(.logo,.btn){order:2}}
-.hm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 64px;align-items:center}
-.hm h1{margin:6px 0 20px}.hm h1 mark{padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.hm .now{margin:-6px 0 18px}.hm .now a{color:#fff;font-weight:600}
-.hm h2{font-size:18px;margin-bottom:6px}.wk li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 10px;border-top:1px solid #ffffff44}
-.wk span{font-weight:600;font-size:17px}.wk small{font-size:14px}.wk .on{background:#fff;color:var(--dark);border-color:#fff;border-radius:8px}.wk .on+li{border-color:#0000}
-@media(max-width:820px){.hm{grid-template-columns:minmax(0,1fr)}}
+.hv .hero{padding-block:24px 28px}.hm{display:grid;gap:18px}.hm>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:center}.hm>div>*{grid-column:1}.hm>div>.row{grid-column:2;grid-row:1/4}
+.hm h1{font-size:clamp(25px,3vw,32px)}.hm h1 mark{padding:0 7px}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid #ffffff55;border-radius:8px;overflow:hidden}
+.wk li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:8px 14px}.wk li+li{border-left:1px solid #ffffff55}
+.wk span{font-weight:600}.wk small{font-size:13px;margin-left:auto}.wk .on{background:#fff;color:var(--dark)}
+.hv .band+.band{padding-block:30px 48px}.hv h2{font-size:22px}.hv .two .head{margin-bottom:10px}
+.hv .list li{padding:0}.hv .list .t{display:block;padding:14px 0;font-size:clamp(20px,2vw,23px);line-height:1.4}
+.hv .rank button{font-size:20px;padding-block:11px;align-items:center}.hv .rank .b i{inset:0 auto 0 0}.hv .rank .b span{display:block;padding:4px 10px;font-weight:700}
+@media(max-width:600px){.hm>div{display:block}.hm>div>.row{margin-top:14px}.wk li{display:block;padding:7px 2px;text-align:center;line-height:1.4}.wk b{display:block;font-size:13px}.wk span{font-size:14px}.wk small{display:block;font-size:11px;margin:0;line-height:1.3}}
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#week">담당표</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
@@ -158,14 +163,12 @@ const addForm=`<form id="addm" class="w"><label for="newm">회원 이름 추가<
 function vHome(){
   const t=new Date(),today=iso(t),mon=monday(t),w=S.weeks[mon]||{},n=(t.getDay()+6)%7+1,use=useDays(),name=who(w['d'+n]),all=scraps(),top=ranking(0).slice(0,5);
   const done=all.filter(s=>s.date===today),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
-  const title=name?`오늘 담당은 <br><mark>${esc(name)}</mark> 님이에요`:use.includes(n)?'오늘 담당이<br>아직 없어요':'오늘은 스크랩을<br>쉬는 날이에요';
-  return`<div class="hero band"><div class="hm"><div><p>${nice(today)}</p><h1>${title}</h1>
-  ${done.length?`<p class="now">오늘의 스크랩 ${done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(', ')}</p>`:''}
+  const title=name?`오늘 담당은 <mark>${esc(name)}</mark> 님이에요`:use.includes(n)?'오늘 담당이 아직 없어요':'오늘은 스크랩을 쉬는 날이에요';
+  return`<div class="hv"><div class="hero band"><div class="hm"><div><p>${nice(today)}</p><h1>${title}</h1>
   <div class="row">${name||!use.includes(n)?`<button class="main w" data-act="today">${done.length?'스크랩 더 쓰기':'오늘 스크랩 쓰기'}</button><a class="btn ghost" href="#week">담당표 보기</a>`:'<a class="btn main" href="#week">담당표에서 뽑기</a>'}</div></div>
-  <div><h2>이번 주 담당</h2><ul class="wk">${shown.map(d=>{const k=iso(day(mon,d-1)),ok=all.some(s=>s.date===k);return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${ok?'올렸어요':''}</small></li>`}).join('')}</ul></div></div></div>
-  <div class="band"><section><div class="head" style="margin-bottom:10px"><h2>분야별 스크랩</h2></div><div class="row">${FIELDS.map(k=>{const c=all.filter(s=>s.field===k).length;return`<button class="chip" data-act="field" data-k="${k}">${k}${c?` ${c}`:''}</button>`}).join('')}</div></section>
-  <div class="two" style="margin-top:36px"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,3).map(item).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
-  <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 모여요.</p></div>'}</section></div></div>`;
+  <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${c?`${c}개 올렸어요`:''}</small></li>`}).join('')}</ul></div></div>
+  <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,8).map(s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
+  <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 모여요.</p></div>'}</section></div><section style="margin-top:36px"><div class="head" style="margin-bottom:10px"><h2>분야별 스크랩</h2></div><div class="row">${FIELDS.map(k=>{const c=all.filter(s=>s.field===k).length;return`<button class="chip" data-act="field" data-k="${k}">${k}${c?` ${c}`:''}</button>`}).join('')}</div></section></div></div>`;
 }
 
 /* ---------- 담당표 ---------- */
@@ -246,11 +249,19 @@ function vTags(){
 }
 
 /* ---------- 회원 ---------- */
+const by=m=>scraps().filter(s=>s.author?.m?s.author.m===m.id:who(s.author)===m.name);
+function vMember(id){
+  const ms=members(),m=ms.find(x=>x.id===id);
+  if(!m)return'<div class="band"><div class="empty"><p>이 회원을 찾을 수 없어요. 회원 목록에서 빠졌을 수 있어요.</p><a class="btn" href="#members">회원 목록</a></div></div>';
+  const l=by(m);
+  return`<div class="band"><p style="margin-bottom:10px"><a href="#members">회원 목록</a></p><div class="head"><h1>${esc(m.name)} 님이 쓴 글</h1><span class="meta">모두 ${l.length}건</span></div>
+  <nav class="row" aria-label="다른 회원 글 보기" style="margin-bottom:22px">${ms.map(x=>`<a class="btn chip${x.id===id?' on':''}" href="#member-${esc(x.id)}"${x.id===id?' aria-current="page"':''}>${esc(x.name)}</a>`).join('')}</nav>
+  ${l.length?`<ul class="list">${l.map(item).join('')}</ul>`:'<div class="empty"><p>아직 쓴 글이 없어요.</p></div>'}</div>`;
+}
 function vMembers(){
-  const ms=members(),duty={},wrote={};
+  const ms=members(),duty={};
   for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
-  for(const s of Object.values(S.scraps))if(s.author?.m)wrote[s.author.m]=(wrote[s.author.m]||0)+1;
-  return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div><div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"><span class="meta">담당 ${duty[m.id]||0}회, 글 ${wrote[m.id]||0}건</span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px">이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
+  return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div><div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"><span class="meta">담당 ${duty[m.id]||0}회 <a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px"><b>글 보기</b>를 누르면 그 회원이 쓴 글만 모아 볼 수 있어요. 이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
 }
 
 /* ---------- 쓰기 ---------- */
@@ -305,9 +316,9 @@ function render(){
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
   dirty=false;const fresh=r!==shownRoute;shownRoute=r;if(!isForm)form=null;
-  $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')?'scraps':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')?'scraps':r.startsWith('member')?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
-  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'?vMembers():r==='week'?vWeek():vHome();
+  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r==='week'?vWeek():vHome();
   if(fresh)scrollTo(0,0);
 }
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
