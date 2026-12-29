@@ -107,6 +107,11 @@ footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line)
 @media(min-width:821px){main{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column}main>.hero{flex:1;display:flex;flex-direction:column;justify-content:center}main>.hero>*{width:100%}main>.hero .days{min-height:44vh}}
 .quit{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px;max-width:640px}.join>.txt{padding-left:0;color:var(--sub);text-decoration:underline}
 .day input.sm{font-size:19px;padding:3px 0;min-height:38px}
+/* 읽는 화면: 오른쪽 칸을 제목 옆에서 시작 */
+.rd{padding-block:18px 28px}.rd .two{position:relative;gap:14px 48px}.rd h1{font-size:clamp(24px,2.6vw,32px);line-height:1.35}.rd .rh .meta{margin-top:6px}
+.act{display:flex;gap:4px;justify-content:flex-end}.act a,.act button{border:0;background:none;padding:0 8px;min-height:32px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:var(--sub);text-decoration:none}.act a:hover,.act button:hover{text-decoration:underline}
+.rd .body{line-height:1.75}.rs h2{font-size:18px;margin-bottom:6px}.rs section+section{margin-top:18px}.rs .defs{gap:9px;margin-top:0}.rs dt{font-size:16px}.rs dd{font-size:16px;line-height:1.55}.rs .org{gap:2px 12px}.rs .org dt{font-size:15px;line-height:1.65}.rs .q li{padding:7px 0;font-size:16px;line-height:1.5}
+@media(min-width:821px){.rd .two{grid-template-rows:auto 1fr}.rd .rh{grid-area:1/1}.rd .body{grid-area:2/1}.rd .rs{grid-area:1/2/3/3}.rd .ac .rs{padding-top:36px}.rd .act{position:absolute;top:0;right:-8px;z-index:1}}
 .adm{color:var(--link);margin-right:6px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members" id="me">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
@@ -278,9 +283,9 @@ function marked(body,terms){
 function vScrap(id){
   const s=S.scraps[id];if(!s)return`<div class="band"><div class="empty"><p>${live.scraps?'이 글을 찾을 수 없어요. 지워졌을 수 있어요.':'불러오는 중이에요.'}</p><a class="btn" href="#scraps">스크랩 목록</a></div></div>`;
   const terms=arr(s.terms),orgs=arr(s.orgs),topics=arr(s.topics),url=/^https?:\/\/[^\s]+$/i.test(s.url||'')?s.url:'';
-  return`<article class="band"><div class="head" style="align-items:start"><div class="art"><h1>${esc(s.title)}</h1><p class="meta" style="margin-top:10px">${meta(s)}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">기사 원문</a>`:s.url?' · '+esc(s.url):''}</p>${tagBtns({terms})}</div>
-  ${mine(s)?`<div class="row w"><a class="btn" href="#edit-${esc(id)}">고치기</a><button class="del" data-act="del" data-id="${esc(id)}">지우기</button></div>`:site.uid()?'':`<div class="row w"><button class="txt" data-act="login">내가 쓴 글이면 로그인해서 고치기</button></div>`}</div>
-  <div class="two" style="margin-top:20px"><div class="body">${marked(s.body,terms)}</div><div>
+  const act=mine(s)?`<div class="act w"><a href="#edit-${esc(id)}">고치기</a><button data-act="del" data-id="${esc(id)}">지우기</button></div>`:site.uid()?'':`<div class="act w"><button data-act="login">내가 쓴 글이면 로그인해서 고치기</button></div>`;
+  return`<article class="band rd"><div class="two${act?' ac':''}">${act}<div class="rh"><h1>${esc(s.title)}</h1><p class="meta">${meta(s)}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">기사 원문</a>`:s.url?' · '+esc(s.url):''}</p>${tagBtns({terms})}</div>
+  <div class="body">${marked(s.body,terms)}</div><div class="rs">
   ${terms.length?`<section><h2>핵심 용어</h2><dl class="defs">${terms.map(t=>`<div><dt><span>${esc(t.t)}</span></dt><dd>${esc(t.d||'설명이 아직 없어요.')}</dd></div>`).join('')}</dl></section>`:''}
   ${orgs.length?`<section><h2>관련 기관</h2><dl class="org">${KINDS.map(k=>[k,orgs.filter(o=>o.k===k)]).filter(x=>x[1].length).map(([k,l])=>`<dt>${k}</dt><dd>${l.map(o=>esc(o.n)).join(', ')}</dd>`).join('')}</dl></section>`:''}
   ${topics.length?`<section><h2>토론 주제</h2><ul class="q">${topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}</div></div></article>`;
@@ -464,7 +469,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>
 {
-const cur='5d2e0fd8b539';
+const cur='3bbb2b7bc0b8';
 const check=async()=>{try{
   if(document.hidden)return;
   const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
