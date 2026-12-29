@@ -392,7 +392,7 @@ function render(){
   dirty=false;const fresh=r!==shownRoute;if(fresh){quit=false;if(r==='members')watchAdmin()}shownRoute=r;if(!isForm)form=null;
   $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')||r==='join'?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
-  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'||r==='join'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
+  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'||r==='join'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():r==='sample'?vSample():vHome();
   if(fresh)scrollTo(0,0);
 }
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
@@ -403,7 +403,17 @@ const tier=(c,b,on,msg)=>{
   const ref=db.doc(c+'/'+u),put=x=>x?ref.set({at:Date.now()}):ref.delete();
   save(()=>put(on),msg(m.name),()=>save(()=>put(!on),'되돌렸어요.'));
 };
+/* 임시: 지난주 예시 글 올리기 */
+let sample=null;
+function vSample(){
+  if(!site?.uid?.())return'<div class="band"><section class="join"><h2>예시 글 올리기</h2><p>먼저 로그인해 주세요.</p><button class="main" data-act="login">Google 계정으로 로그인</button></section></div>';
+  if(!isAdmin(self()))return'<div class="band"><p>볼 수 있는 내용이 없어요.</p></div>';
+  if(!sample){sample=[];fetch('sample.json').then(x=>x.json()).then(x=>{sample=x;render()}).catch(()=>{sample=null;toast('예시 글을 불러오지 못했어요. 새로고침해 주세요.')})}
+  const done=sample.length&&sample.every(x=>S.scraps[x.id]);
+  return`<div class="band"><section class="join"><h2>지난주 예시 글 ${sample.length}건</h2><p>${done?'모두 올렸어요.':'아래 글을 확인하고 버튼을 누르면 내 이름으로 올라가요.'}</p>${done?'<a class="btn main" href="#scraps">스크랩 보기</a>':'<button class="main" data-act="putsample">5건 모두 올리기</button>'}</section><ul class="list">${sample.map(x=>`<li><b class="t">${esc(x.title)}</b><div class="meta">${meta({...x,author:null})}</div><div class="body" style="font-size:16px">${esc(x.body)}</div></li>`).join('')}</ul></div>`;
+}
 const acts={
+  putsample:async b=>{const m=self();if(!m||!sample?.length)return;b.disabled=true;const now=Date.now(),ok=await save(()=>{const x=db.batch();sample.forEach(({id,...d},i)=>{if(!S.scraps[id])x.set(db.doc('scraps/'+id),{...d,author:{n:m.name,m:m.id},uid:site.uid(),at:now+i,up:now+i})});return x.commit()},'예시 글 5건을 올렸어요.');if(ok)location.hash='scraps';else b.disabled=false},
   accept:b=>tier('full',b,1,n=>`${n} 님을 정회원으로 수락했어요.`),
   grant:b=>tier('admin',b,1,n=>`${n} 님을 관리자로 지정했어요.`),
   revoke:b=>tier('admin',b,0,n=>`${n} 님의 관리자 권한을 거뒀어요.`),
@@ -464,7 +474,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>
 {
-const cur='d02520f848f1';
+const cur='afc3440579ea';
 const check=async()=>{try{
   if(document.hidden)return;
   const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
