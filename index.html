@@ -105,11 +105,23 @@ dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:
 <script>
 const FIREBASE_CONFIG={"apiKey": "AIzaSyAEAjM4FnMdLi10taSeIw_sR5lW9tZVG2k", "authDomain": "econ-newsscrap.firebaseapp.com", "projectId": "econ-newsscrap", "storageBucket": "econ-newsscrap.firebasestorage.app", "messagingSenderId": "873090075605", "appId": "1:873090075605:web:43c9555a6ce78aa8b24b5c"};
 {
-let app=null;
-try{if(FIREBASE_CONFIG.projectId)app=firebase.initializeApp(FIREBASE_CONFIG)}catch(e){console.error(e);app=null}
+let app=null,auth=null;
+try{if(FIREBASE_CONFIG.projectId){app=firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();auth.languageCode='ko'}}catch(e){console.error(e);app=null}
+const inApp=()=>/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent);
 window.site={
   offMsg:'저장소 설정이 아직 끝나지 않았거나 연결하지 못했어요. 잠시 뒤 다시 열어 주세요.',
-  async unlock(){return !!app}
+  async unlock(){return !!app},
+  uid:()=>auth?.currentUser?.uid||'',
+  who:()=>auth?.currentUser?.displayName||auth?.currentUser?.email||'',
+  onUser(f){auth?.onAuthStateChanged(f)},
+  logout:()=>auth.signOut(),
+  // 성공하면 '' , 아니면 보여 줄 안내 문구
+  async login(){
+    if(!auth)return this.offMsg;
+    if(inApp())return'이 앱 안에서는 Google 로그인이 안 돼요. 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬이나 사파리에서 열어 주세요.';
+    try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());return''}
+    catch(e){console.error(e);return e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'?'로그인을 마치지 않아서 저장하지 않았어요.':e.code==='auth/popup-blocked'?'로그인 창이 막혔어요. 주소창 옆에서 팝업을 허용한 뒤 다시 눌러 주세요.':e.code==='auth/network-request-failed'?'인터넷 연결을 확인해 주세요.':'로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.'}
+  }
 };
 window.claude={use:async n=>n==='db'&&app?firebase.firestore():null};
 }
@@ -135,6 +147,7 @@ let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',field='',wr
 /* ---------- 데이터 ---------- */
 const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
+const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s&&!!site.uid()&&(s.uid||site.uid())===site.uid();
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
 const scraps=()=>Object.entries(S.scraps).map(([id,s])=>({id,...s})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 const useDays=()=>{const d=arr(S.config.main?.days);return d.length?d:[1,2,3,4,5]};
@@ -148,7 +161,7 @@ async function save(fn,ok,undo){
   if(!db){toast('지금은 저장소에 연결되어 있지 않아 저장할 수 없어요.');return false}
   if(window.site&&!await site.unlock())return false;
   try{await Promise.race([fn(),new Promise((_,x)=>setTimeout(()=>x({code:'slow'}),12000))]);if(ok)toast(ok,undo);return true}
-  catch(e){toast(e?.code==='slow'?'저장됐는지 아직 확인하지 못했어요. 인터넷 연결을 확인하고 이 창을 열어 두세요.':/invalid_argument|permission-denied/.test(e?.code)?'저장하지 못했어요. 편집 권한이 있는지 홈페이지 주인에게 확인해 주세요.':e?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 글을 지워 주세요.':'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');dirty=false;return false}
+  catch(e){toast(e?.code==='slow'?'저장됐는지 아직 확인하지 못했어요. 인터넷 연결을 확인하고 이 창을 열어 두세요.':/invalid_argument|permission-denied/.test(e?.code)?'저장하지 못했어요. 글을 쓴 계정으로 로그인했는지 확인해 주세요.':e?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 글을 지워 주세요.':'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');dirty=false;return false}
 }
 const ready=(...c)=>c.every(x=>live[x])||(toast('아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'),false);
 const putWeek=(w,data)=>db.doc('weeks/'+w).set(data);
@@ -233,7 +246,7 @@ function vScrap(id){
   const s=S.scraps[id];if(!s)return`<div class="band"><div class="empty"><p>${live.scraps?'이 글을 찾을 수 없어요. 지워졌을 수 있어요.':'불러오는 중이에요.'}</p><a class="btn" href="#scraps">스크랩 목록</a></div></div>`;
   const terms=arr(s.terms),orgs=arr(s.orgs),topics=arr(s.topics),url=/^https?:\/\/[^\s]+$/i.test(s.url||'')?s.url:'';
   return`<article class="band"><div class="head" style="align-items:start"><div class="art"><h1>${esc(s.title)}</h1><p class="meta" style="margin-top:10px">${meta(s)}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">기사 원문</a>`:s.url?' · '+esc(s.url):''}</p>${tagBtns({terms})}</div>
-  <div class="row w"><a class="btn" href="#edit-${esc(id)}">고치기</a><button class="del" data-act="del" data-id="${esc(id)}">지우기</button></div></div>
+  ${mine(s)?`<div class="row w"><a class="btn" href="#edit-${esc(id)}">고치기</a><button class="del" data-act="del" data-id="${esc(id)}">지우기</button></div>`:site.uid()?'':`<div class="row w"><button class="txt" data-act="login">내가 쓴 글이면 로그인해서 고치기</button></div>`}</div>
   <div class="two" style="margin-top:20px"><div class="body">${marked(s.body,terms)}</div><div>
   ${terms.length?`<section><h2>핵심 용어</h2><dl class="defs">${terms.map(t=>`<div><dt><span>${esc(t.t)}</span></dt><dd>${esc(t.d||'설명이 아직 없어요.')}</dd></div>`).join('')}</dl></section>`:''}
   ${orgs.length?`<section><h2>관련 기관</h2><dl class="org">${KINDS.map(k=>[k,orgs.filter(o=>o.k===k)]).filter(x=>x[1].length).map(([k,l])=>`<dt>${k}</dt><dd>${l.map(o=>esc(o.n)).join(', ')}</dd>`).join('')}</dl></section>`:''}
@@ -275,9 +288,12 @@ const rows={
   orgs:o=>`<div class="r org1"><select class="a" aria-label="기관 종류">${KINDS.map(k=>`<option${k===o.k?' selected':''}>${k}</option>`).join('')}</select><input class="b" aria-label="기관 이름" placeholder="기관 이름" value="${esc(o.n)}"><button type="button" class="txt del" data-act="rm">지우기</button></div>`,
   topics:t=>`<div class="r topic"><textarea class="a" rows="1" aria-label="토론 주제" placeholder="함께 이야기해 볼 질문">${esc(t)}</textarea><button type="button" class="txt del" data-act="rm">지우기</button></div>`};
 const blank={terms:{t:'',d:''},orgs:{k:'기업',n:''},topics:''};
+const sendText=id=>id?'고친 내용 저장':gate()&&!site.uid()?'Google 로그인하고 올리기':'올리기';
+const acct=()=>!gate()?'':site.uid()?`${esc(site.who())} 계정으로 로그인했어요. <button type="button" class="txt" data-act="logout">로그아웃</button>`:'올린 글은 로그인한 본인만 고치고 지울 수 있어요. 계정 이름과 메일은 글에 나오지 않아요.';
 function openForm(id){
   const s=S.scraps[id];
   if(id&&!s&&!drafts[id])return vScrap(id);
+  if(id&&!mine(s))return`<div class="band"><div class="empty"><p>자기가 쓴 글만 고칠 수 있어요.</p>${site.uid()?'':'<button class="main" data-act="login">Google로 로그인</button>'}<a class="btn" href="#scrap-${esc(id)}">글로 돌아가기</a></div></div>`;
   const base=s?{...copy(s),author:who(s.author)}:{date:iso(new Date()),...preset};
   const saved=drafts[id]||recall('draft-'+id),f=saved?{...saved,...(id?{}:preset)}:base;
   form={id};preset={};
@@ -289,7 +305,7 @@ function openForm(id){
   ${sec('orgs','관련 기관','기업, 공기업, 공공기관 중에서 골라 적어 주세요.','기관 추가')}
   ${sec('topics','토론 주제','기사를 읽고 나눌 만한 질문을 적어 주세요.','주제 추가')}</div>
   <div class="side"><h2>작성 정보</h2><label>분야<select id="f-field"><option value="">분야를 골라 주세요</option>${FIELDS.map(k=>`<option${k===f.field?' selected':''}>${k}</option>`).join('')}</select></label><label>쓴 사람<input id="f-author" list="names" autocomplete="off" value="${esc(f.author)}"></label><label>스크랩 날짜<input id="f-date" type="date" value="${esc(f.date)}"></label><label>언론사<input id="f-source" value="${esc(f.source)}"></label><label>기사 링크<input id="f-url" type="url" inputmode="url" placeholder="https://" value="${esc(f.url)}"></label>
-  <p id="err" role="alert" style="color:var(--red)" hidden></p><button class="main" id="send">${id?'고친 내용 저장':'올리기'}</button><button type="button" data-act="drop">${id?'고치지 않고 나가기':'쓰던 글 비우기'}</button><p class="hint">쓰던 글은 이 기기에 임시로 남아 있어요.</p></div></div></form>`;
+  <p id="err" role="alert" style="color:var(--red)" hidden></p><button class="main" id="send">${sendText(id)}</button><button type="button" data-act="drop">${id?'고치지 않고 나가기':'쓰던 글 비우기'}</button><p class="hint">쓰던 글은 이 기기에 임시로 남아 있어요.</p><p class="hint" id="acct">${acct()}</p></div></div></form>`;
 }
 const collect=()=>({field:$('#f-field').value,title:$('#f-title').value,body:$('#f-body').value,author:$('#f-author').value,date:$('#f-date').value,source:$('#f-source').value,url:$('#f-url').value,
   terms:$$('#terms .r').map(r=>({t:$('.a',r).value,d:$('.b',r).value})),orgs:$$('#orgs .r').map(r=>({k:$('.a',r).value,n:$('.b',r).value})),topics:$$('#topics .r').map(r=>$('.a',r).value)});
@@ -303,10 +319,11 @@ async function submit(){
   if(!f.author.trim())return bad('쓴 사람을 적어 주세요.','#f-author');
   if(!okDate(f.date))return bad('스크랩 날짜를 골라 주세요.','#f-date');
   if(!ready('scraps','members'))return;
+  if(gate()&&!site.uid()){const m=await site.login();if(m){err.textContent=m;err.hidden=false;return}}
   err.hidden=true;const sid=id||uid(),old=S.scraps[id],btn=$('#send');btn.disabled=true;
   const name=f.author.trim(),author=old&&who(old.author)===name?copy(old.author):link(name);
   const doc={title:f.title.replace(/\s+/g,' ').trim(),body:f.body.trim(),author,field:f.field,date:f.date,source:f.source.trim(),url:f.url.trim(),
-    terms:f.terms.map(t=>({t:t.t.replace(/^[#\s]+/,'').trim(),d:t.d.trim()})).filter(t=>t.t),orgs:f.orgs.map(o=>({k:o.k,n:o.n.trim()})).filter(o=>o.n),topics:f.topics.map(t=>t.trim()).filter(Boolean),at:old?.at||Date.now(),up:Date.now()};
+    terms:f.terms.map(t=>({t:t.t.replace(/^[#\s]+/,'').trim(),d:t.d.trim()})).filter(t=>t.t),orgs:f.orgs.map(o=>({k:o.k,n:o.n.trim()})).filter(o=>o.n),topics:f.topics.map(t=>t.trim()).filter(Boolean),at:old?.at||Date.now(),up:Date.now(),...(gate()?{uid:site.uid()}:{})};
   if(await save(()=>db.doc('scraps/'+sid).set(doc),id?'고친 내용을 저장했어요.':'스크랩을 올렸어요.')){forget(id);form=null;S.scraps={...S.scraps,[sid]:doc};location.hash='scrap-'+sid}
   else btn.disabled=false;
 }
@@ -336,6 +353,8 @@ async function addMembers(){
   if(done===ns.length){e.value='';e.blur();toast(`${done}명을 추가했어요.`);render()}
 }
 const acts={
+  login:async()=>{const m=await site.login();if(m){toast(m);return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
+  logout:()=>site.logout(),
   tag:b=>{tagSel=b.dataset.k;if(route()==='tags'){render();if(innerWidth<=820)$('#tagp')?.scrollIntoView()}else location.hash='tags'},
   move:b=>{week=iso(day(week,+b.dataset.n));render()},now:()=>{week=monday(new Date());render()},
   draw,one:b=>one(+b.dataset.d),
@@ -363,6 +382,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},150));
 addEventListener('hashchange',render);
+window.site?.onUser?.(()=>{if($('#wf')){$('#send').textContent=sendText(form?.id);$('#acct').innerHTML=acct()}else render()});
 
 async function start(d){
   if(d?.form){drafts[d.id]=d.form}if(d?.week)week=d.week;if(d?.tag)tagSel=d.tag;
