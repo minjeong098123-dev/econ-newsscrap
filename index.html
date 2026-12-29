@@ -89,28 +89,15 @@ dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:
 <datalist id="names"></datalist>
 <div id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-app-compat.js" integrity="sha384-+qAK62g9QN3/svEPVxD7iHwif8nebCQV1sf/iTpd2MAi6+M44jT/dtvLhVKmWuwg" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-auth-compat.js" integrity="sha384-K+SxO5bp1Ly6lZn4IFTEJfX5qYj0HF1mKtpUWL7YolF8aUpkBaOIiYnzqd8CGtcT" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-firestore-compat.js" integrity="sha384-1D+psA9+eBh0sZb1dZzMtrc8jF+cpBwReO4zJHZjsV8DapiJu8UfYWk9i47mMDeo" crossorigin="anonymous"></script>
 <script>
 const FIREBASE_CONFIG={"apiKey": "AIzaSyAEAjM4FnMdLi10taSeIw_sR5lW9tZVG2k", "authDomain": "econ-newsscrap.firebaseapp.com", "projectId": "econ-newsscrap", "storageBucket": "econ-newsscrap.firebasestorage.app", "messagingSenderId": "873090075605", "appId": "1:873090075605:web:43c9555a6ce78aa8b24b5c"};
 {
-const EMAIL='newsscrap@example.com';
-let app=null,auth=null,first=null;
-try{if(FIREBASE_CONFIG.projectId){app=firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();first=new Promise(r=>{const off=auth.onAuthStateChanged(()=>{off();r()})})}}catch(e){console.error(e);app=null}
-const ask=()=>new Promise(done=>{
-  const d=document.createElement('dialog');d.setAttribute('aria-labelledby','pwh');
-  d.innerHTML='<form id="pwf"><h2 id="pwh">소학회 비밀번호</h2><p class="hint">글을 쓰거나 고칠 때 이 기기에서 한 번만 입력하면 돼요.</p><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password"><p id="pwe" role="alert" hidden></p><div class="row"><button class="main" id="pwok">확인</button><button type="button" id="pwx">닫기</button></div></form>';
-  document.body.append(d);d.showModal();
-  let ok=false;const $=s=>d.querySelector(s);
-  $('#pwx').onclick=()=>d.close();d.onclose=()=>{d.remove();done(ok)};
-  $('#pwf').onsubmit=async e=>{e.preventDefault();e.stopPropagation();const p=$('#pw').value,m=$('#pwe'),b=$('#pwok');if(!p)return;b.disabled=true;
-    try{await auth.signInWithEmailAndPassword(EMAIL,p);ok=true;d.close()}
-    catch(x){m.textContent=x.code==='auth/too-many-requests'?'여러 번 틀려서 잠시 막혔어요. 조금 뒤에 다시 해 주세요.':x.code==='auth/network-request-failed'?'인터넷 연결을 확인해 주세요.':'비밀번호가 맞지 않아요.';m.hidden=false;b.disabled=false;$('#pw').select()}};
-});
-let asking=null;
+let app=null;
+try{if(FIREBASE_CONFIG.projectId)app=firebase.initializeApp(FIREBASE_CONFIG)}catch(e){console.error(e);app=null}
 window.site={
   offMsg:'저장소 설정이 아직 끝나지 않았거나 연결하지 못했어요. 잠시 뒤 다시 열어 주세요.',
-  async unlock(){if(!auth)return false;await first;if(auth.currentUser?.email===EMAIL)return true;return asking??=ask().finally(()=>asking=null)}
+  async unlock(){return !!app}
 };
 window.claude={use:async n=>n==='db'&&app?firebase.firestore():null};
 }
@@ -133,6 +120,7 @@ const arr=x=>Array.isArray(x)?x:[];
 const S={members:{},weeks:{},scraps:{},config:{}},live={};
 let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',form=null,preset={},drafts={},rolling=false,dirty=false,state='load';
 
+/* ---------- 데이터 ---------- */
 const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
@@ -154,12 +142,14 @@ const ready=(...c)=>c.every(x=>live[x])||(toast('아직 불러오는 중이에�
 const putWeek=(w,data)=>db.doc('weeks/'+w).set(data);
 const copy=x=>JSON.parse(JSON.stringify(x??{}));
 
+/* ---------- 화면 조각 ---------- */
 const tagBtns=s=>{const seen={};return`<div class="tags">${arr(s.terms).filter(t=>key(t.t)&&!seen[key(t.t)]&&(seen[key(t.t)]=1)).map(t=>`<button class="tag" data-act="tag" data-k="${esc(key(t.t))}">${esc(label(t.t))}</button>`).join('')}</div>`};
 const meta=s=>[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
 const item=s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a><div class="meta">${meta(s)}</div><p>${esc(s.body)}</p>${tagBtns(s)}</li>`;
 const rankRows=r=>`<ol class="rank">${r.map((e,i)=>`<li><button data-act="tag" data-k="${esc(e.k)}" aria-pressed="${route()==='tags'&&e.k===tagSel}"><span class="n">${i+1}</span><span class="b"><i style="width:${e.n/r[0].n*100}%"></i><span>${esc(e.name)}</span></span><span>${e.n}건</span></button></li>`).join('')}</ol>`;
 const addForm=`<form id="addm" class="w"><label for="newm">회원 이름 추가</label><div class="add" style="margin-top:5px"><input id="newm" placeholder="쉼표로 구분하면 여러 명을 한 번에 넣어요" autocomplete="off"><button class="main">추가</button></div></form>`;
 
+/* ---------- 담당표 ---------- */
 function vWeek(){
   const w=S.weeks[week]||{},today=iso(new Date()),end=iso(day(week,6)),use=useDays(),all=scraps(),ms=members();
   const cur=week===monday(new Date()),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
@@ -202,6 +192,7 @@ async function one(d){
   setDay(w,d,{n:m.name,m:m.id},`${WD[d-1]}요일 담당은 ${m.name} 님이에요.`);
 }
 
+/* ---------- 스크랩 목록과 글 ---------- */
 function found(){
   const k=q.trim().toLowerCase();
   return scraps().filter(s=>(!kind||arr(s.orgs).some(o=>o.k===kind))&&(!k||[s.title,s.body,s.source,who(s.author),...arr(s.terms).flatMap(t=>[label(t.t),t.t,t.d]),...arr(s.orgs).map(o=>o.n),...arr(s.topics)].join('\n').toLowerCase().includes(k)));
@@ -226,12 +217,14 @@ function vScrap(id){
   ${topics.length?`<section><h2>토론 주제</h2><ul class="q">${topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`:''}</div></div></article>`;
 }
 
+/* ---------- 해시태그 ---------- */
 function vTags(){
   const r=ranking(tagDays),sel=ranking(0).find(e=>e.k===tagSel),ids={},list=sel?sel.defs.filter(x=>!ids[x.s.id]&&(ids[x.s.id]=1)).map(x=>x.s):[];
   return`<div class="band"><div class="head"><h1>많이 올라온 해시태그</h1><div class="row" role="group" aria-label="기간">${[[0,'전체'],[30,'최근 30일'],[7,'최근 7일']].map(([n,l])=>`<button class="chip" data-act="days" data-n="${n}" aria-pressed="${n===tagDays}">${l}</button>`).join('')}</div></div>
   ${r.length||sel?`<div class="two"><div>${r.length?rankRows(r):'<div class="empty"><p>이 기간에는 올라온 용어가 없어요.</p></div>'}</div><div id="tagp">${sel?`<div class="panel"><h2>${esc(sel.name)}</h2><p class="meta">스크랩 ${sel.n}건에 나왔어요</p><dl>${sel.defs.filter(x=>x.d).map(x=>`<div><dd>${esc(x.d)}</dd><div class="meta">${esc(who(x.s.author)||'이름 없음')}, <a href="#scrap-${esc(x.s.id)}">${esc(x.s.title)}</a></div></div>`).join('')||'<p class="meta">아직 적힌 설명이 없어요.</p>'}</dl></div><section style="margin-top:28px"><h2>이 용어가 나온 스크랩</h2><ul class="list">${list.map(item).join('')}</ul></section>`:'<div class="empty"><p>해시태그를 누르면 용어 설명과 그 용어가 나온 스크랩을 볼 수 있어요.</p></div>'}</div></div>`:'<div class="empty"><p>스크랩에 핵심 용어를 적으면 해시태그가 되어 많이 나온 순서로 여기에 모여요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</div>`;
 }
 
+/* ---------- 회원 ---------- */
 function vMembers(){
   const ms=members(),duty={},wrote={};
   for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
@@ -239,6 +232,7 @@ function vMembers(){
   return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div><div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"><span class="meta">담당 ${duty[m.id]||0}회, 글 ${wrote[m.id]||0}건</span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px">이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
 }
 
+/* ---------- 쓰기 ---------- */
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const recall=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const rows={
@@ -281,6 +275,7 @@ async function submit(){
   else btn.disabled=false;
 }
 
+/* ---------- 그리기 ---------- */
 const route=()=>location.hash.slice(1)||'week';
 let shownRoute='';
 function render(){
