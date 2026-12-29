@@ -94,9 +94,9 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 .join{display:grid;gap:12px;justify-items:start;padding:22px;margin-bottom:32px;border-radius:12px;background:light-dark(#e8f0fe,#1d2738)}.join form{width:100%;max-width:560px}.join .hint{margin:0}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}
-/* 분야 색: 정치 코랄, 경제 하늘, 사회 연두, 문화 연노랑, 국제 민트, 지역 베이지, 스포츠 살구, IT과학 연보라, 외신 연분홍, 기타 연회색 */
-.k0{--t:#ffb0a1;--c:#202124}.k1{--t:#b1d2ff;--c:#202124}.k2{--t:#b9e4ae;--c:#202124}.k3{--t:#fff0a0;--c:#202124}.k4{--t:#9fe5da;--c:#202124}.k5{--t:#d9c3aa;--c:#202124}.k6{--t:#ffcd94;--c:#202124}.k7{--t:#d3bdfa;--c:#202124}.k8{--t:#ffc6ea;--c:#202124}.k9{--t:#dadde3;--c:#202124}
-.fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
+/* 분야 색(반투명): 정치 코랄, 경제 하늘, 사회 연두, 문화 연노랑, 국제 민트, 지역 베이지, 스포츠 살구, IT과학 연보라, 외신 연분홍, 기타 연회색 */
+.k0{--t:rgba(255,82,60,.2);--e:rgba(255,82,60,.38);--c:var(--ink)}.k1{--t:rgba(45,125,255,.2);--e:rgba(45,125,255,.38);--c:var(--ink)}.k2{--t:rgba(70,180,60,.2);--e:rgba(70,180,60,.38);--c:var(--ink)}.k3{--t:rgba(255,214,0,.3);--e:rgba(255,214,0,.6);--c:var(--ink)}.k4{--t:rgba(0,190,170,.2);--e:rgba(0,190,170,.38);--c:var(--ink)}.k5{--t:rgba(150,95,45,.2);--e:rgba(150,95,45,.38);--c:var(--ink)}.k6{--t:rgba(255,145,0,.3);--e:rgba(255,145,0,.38);--c:var(--ink)}.k7{--t:rgba(135,85,250,.2);--e:rgba(135,85,250,.38);--c:var(--ink)}.k8{--t:rgba(250,80,185,.2);--e:rgba(250,80,185,.38);--c:var(--ink)}.k9{--t:rgba(115,125,140,.2);--e:rgba(115,125,140,.38);--c:var(--ink)}
+.fld[class*=' k'],.hv .list .f[class*=' k']{background:var(--t);color:var(--c);box-shadow:inset 0 0 0 1px var(--e)}.fld[class*=' k']{display:inline-block;padding:0 8px;border-radius:5px;font-size:13px}
 .rank li:nth-child(4n+1) .b i{background:light-dark(#aecbfa,#2b4a7d)}.rank li:nth-child(4n+2) .b i{background:light-dark(#f6aea9,#7a3530)}.rank li:nth-child(4n+3) .b i{background:light-dark(#fde293,#6b5a1a)}.rank li:nth-child(4n) .b i{background:light-dark(#a8dab5,#2c5c3a)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-width:1180px;margin-inline:auto;padding:30px 0;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center;width:calc(100% - 2*max(4vw,16px))}.ft .row{margin-left:auto}
@@ -106,6 +106,8 @@ footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line)
 .tier{grid-template-columns:repeat(2,minmax(0,1fr))}.tier section+section{margin-top:0}.tier .head{margin-bottom:6px}.mem .nm{font-weight:600;font-size:17px;padding:8px 0}.mem li{min-height:60px}@media(max-width:820px){.tier{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.mem li{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}.mem li>:first-child{grid-column:1/-1}}
 @media(min-width:821px){main{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column}main>.hero{flex:1;display:flex;flex-direction:column;justify-content:center}main>.hero>*{width:100%}main>.hero .days{min-height:44vh}}
 .quit{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px;max-width:640px}.join>.txt{padding-left:0;color:var(--sub);text-decoration:underline}
+.day input.sm{font-size:19px;padding:3px 0;min-height:38px}
+.adm{color:var(--link);margin-right:6px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members" id="me">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
@@ -162,9 +164,18 @@ let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',field='',wr
 const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
 const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s?.uid&&s.uid===site.uid();
+/* 담당 한 칸: {n,m}, 여러 명이면 나머지는 more 배열에 */
+const ppl=v=>v?[{n:v.n||'',m:v.m||''},...arr(v.more)].filter(x=>who(x)):[],pack=l=>({...(l[0]||{n:'',m:''}),...(l.length>1?{more:l.slice(1)}:{})}),whos=v=>ppl(v).map(who).join(', ');
 const self=()=>gate()&&site.uid()?members().find(m=>m.uid===site.uid()):null;let back='',quit=false;
 /* 정회원: full 명단에 계정 번호가 있는 회원 */
 const isFull=m=>!gate()||!!m?.uid&&!!S.full[m.uid],fulls=()=>members().filter(isFull);
+let admins={},stopAdmin=null;
+const isAdmin=m=>!!m?.uid&&!!admins[m.uid];
+function watchAdmin(){
+  if(!db||!gate()||stopAdmin||!site.uid())return;
+  stopAdmin=db.collection('admin').onSnapshot(s=>{admins=Object.fromEntries(s.docs.map(d=>[d.id,1]));render()},()=>{stopAdmin=null;if(Object.keys(admins).length){admins={};render()}});
+}
+function resetAdmin(){stopAdmin?.();stopAdmin=null;admins={};watchAdmin()}
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
 const scraps=()=>Object.entries(S.scraps).map(([id,s])=>({id,...s})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 const useDays=()=>{const d=arr(S.config.main?.days);return d.length?d:[1,2,3,4,5]};
@@ -197,12 +208,12 @@ const rankRows=r=>`<ol class="rank">${r.map((e,i)=>`<li><button data-act="tag" d
 
 /* ---------- 홈 ---------- */
 function vHome(){
-  const t=new Date(),today=iso(t),mon=monday(t),w=S.weeks[mon]||{},n=(t.getDay()+6)%7+1,use=useDays(),name=who(w['d'+n]),all=scraps(),top=ranking(0).slice(0,5);
-  const done=all.filter(s=>s.date===today),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
-  const title=name?`오늘 담당은 <mark>${esc(name)}</mark> 님이에요`:use.includes(n)?'오늘 담당이 아직 없어요':'오늘은 스크랩을 쉬는 날이에요';
+  const t=new Date(),today=iso(t),mon=monday(t),w=S.weeks[mon]||{},n=(t.getDay()+6)%7+1,use=useDays(),name=ppl(w['d'+n]).map(p=>`<mark>${esc(who(p))}</mark>`).join(', '),all=scraps(),top=ranking(0).slice(0,5);
+  const done=all.filter(s=>s.date===today),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||whos(w['d'+d]));
+  const title=name?`오늘 담당은 ${name} 님이에요`:use.includes(n)?'오늘 담당이 아직 없어요':'오늘은 스크랩을 쉬는 날이에요';
   return`<div class="hv"><div class="hero band"><div class="hm"><div><p>${nice(today)}</p><h1>${title}</h1>
   <div class="row">${name||!use.includes(n)?`<button class="main w" data-act="today">${done.length?'스크랩 더 쓰기':'오늘 스크랩 쓰기'}</button><a class="btn ghost" href="#week">담당표 보기</a>`:'<a class="btn main" href="#week">담당표에서 뽑기</a>'}</div></div>
-  <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${c?`<a href="#day-${k}" aria-label="${nice(k)}에 올린 글 ${c}개 보기">${c}개 올렸어요</a>`:''}</small></li>`}).join('')}</ul></div></div>
+  <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(whos(w['d'+d]))||'미정'}</span><small>${c?`<a href="#day-${k}" aria-label="${nice(k)}에 올린 글 ${c}개 보기">${c}개 올렸어요</a>`:''}</small></li>`}).join('')}</ul></div></div>
   <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,8).map(s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${s.field?`<span class="f ${fc(s.field)}">${esc(s.field)}</span> `:''}<span>${esc(s.title)}</span></a></li>`).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
   <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 모여요.</p></div>'}</section></div></div></div>`;
 }
@@ -210,21 +221,22 @@ function vHome(){
 /* ---------- 담당표 ---------- */
 function vWeek(){
   const w=S.weeks[week]||{},today=iso(new Date()),end=iso(day(week,6)),use=useDays(),all=scraps(),ms=fulls();
-  const cur=week===monday(new Date()),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||who(w['d'+d]));
+  const cur=week===monday(new Date()),shown=[1,2,3,4,5,6,7].filter(d=>use.includes(d)||whos(w['d'+d]));
   return`<div class="hero band"><div class="top"><div><h1>${cur?'이번 주 뉴스스크랩 담당':'뉴스스크랩 담당'}</h1><p>${nice(week)}부터 ${nice(end)}까지</p></div>
   <div class="row"><button class="ghost" data-act="move" data-n="-7">지난주</button>${cur?'':'<button class="ghost" data-act="now">이번 주로</button>'}<button class="ghost" data-act="move" data-n="7">다음 주</button><button class="main w" data-act="draw">랜덤으로 뽑기</button></div></div>
-  <div class="days">${shown.map(d=>{const date=iso(day(week,d-1)),p=w['d'+d],n=who(p),done=all.filter(s=>s.date===date);
+  <div class="days">${shown.map(d=>{const date=iso(day(week,d-1)),l=ppl(w['d'+d]),done=all.filter(s=>s.date===date);
     return`<div class="day${date===today?' today':''}"><div class="d"><b>${WD[d-1]}</b><span>${day(date).getMonth()+1}.${day(date).getDate()}${date===today?' 오늘':''}</span></div>
-    <input id="d${d}" data-day="${d}" list="names" value="${esc(n)}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름" autocomplete="off">
+    ${(l.length?l:[null]).map((p,i)=>`<input id="d${d}-${i}" class="${l.length>1?'sm':''}" data-day="${d}" data-i="${i}" list="names" value="${esc(who(p))}" placeholder="미정" aria-label="${WD[d-1]}요일 담당자 이름${l.length>1?' '+(i+1):''}" autocomplete="off">`).join('')}
     <div class="s">${done.length?done.map(s=>`<a href="#scrap-${esc(s.id)}">${esc(s.title)}</a>`).join(''):'<span class="meta">아직 올라온 글이 없어요</span>'}</div>
-    <div class="row w"><button class="txt" data-act="one" data-d="${d}">${n?'다시 뽑기':'뽑기'}</button><button class="txt" data-act="writeday" data-d="${d}">글쓰기</button></div></div>`}).join('')}</div>
-  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 정회원이 생기면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>`;
+    <div class="row w"><button class="txt" data-act="one" data-d="${d}">${l.length?'다시 뽑기':'뽑기'}</button><button class="txt" data-act="writeday" data-d="${d}">글쓰기</button></div></div>`}).join('')}</div>
+  ${ms.length?`<div class="set"><span>이름을 눌러 바로 고칠 수 있어요. 여러 명은 쉼표로 적어요.</span><button class="ghost" data-act="copy">담당표 복사</button><span class="row w" role="group" aria-label="스크랩하는 요일">스크랩하는 요일 ${WD.map((x,i)=>`<button class="chip" data-act="use" data-d="${i+1}" aria-pressed="${use.includes(i+1)}">${x}</button>`).join('')}</span></div>`:`<div class="set"><span><a href="#members">회원</a> 메뉴에서 정회원이 생기면 랜덤으로 뽑을 수 있어요.</span></div>`}</div>`;
 }
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function draw(){
   if(rolling||!ready('members','weeks','config'))return;
   const ms=fulls(),use=useDays();if(!ms.length){toast('정회원이 있어야 뽑을 수 있어요.');return}
   const w=week,had=!!S.weeks[w],old=copy(S.weeks[w]),next=copy(old);let pool=[],last=null;
+  if(ms.length>use.length){const o=shuffle(use),by={};shuffle(ms).forEach((m,i)=>(by[o[i%o.length]]??=[]).push({n:m.name,m:m.id}));for(const d of use)next['d'+d]=pack(by[d])}else
   for(const d of use){if(!pool.length){pool=shuffle(ms);if(ms.length>1&&pool[0].id===last)pool.push(pool.shift())}const m=pool.shift();last=m.id;next['d'+d]={n:m.name,m:m.id}}
   if(window.site&&!await site.unlock())return;
   await roll(use,ms);
@@ -232,7 +244,7 @@ async function draw(){
 }
 async function roll(ds,ms){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||ms.length<2)return;
-  rolling=true;for(let i=0;i<9;i++){for(const d of ds){const e=$('#d'+d);if(e)e.value=ms[Math.floor(Math.random()*ms.length)].name}await new Promise(r=>setTimeout(r,70))}rolling=false;
+  rolling=true;for(let i=0;i<9;i++){for(const d of ds)for(const e of $$(`[data-day="${d}"]`)){e.value=ms[Math.floor(Math.random()*ms.length)].name}await new Promise(r=>setTimeout(r,70))}rolling=false;
 }
 async function setDay(w,d,p,msg){
   const had=!!S.weeks[w],old=copy(S.weeks[w]?.['d'+d]||{n:'',m:''}),put=v=>S.weeks[w]?db.doc('weeks/'+w).update({['d'+d]:v}):putWeek(w,{['d'+d]:v});
@@ -241,10 +253,10 @@ async function setDay(w,d,p,msg){
 async function one(d){
   if(rolling||!ready('members','weeks'))return;
   const ms=fulls(),w=week,cur=S.weeks[w]||{};if(!ms.length){toast('정회원이 있어야 뽑을 수 있어요.');return}
-  const now=cur['d'+d]?.m,taken=useDays().filter(x=>x!==d).map(x=>cur['d'+x]?.m);
-  let c=ms.filter(m=>m.id!==now&&!taken.includes(m.id));if(!c.length)c=ms.filter(m=>m.id!==now);if(!c.length)c=ms;
-  const m=c[Math.floor(Math.random()*c.length)];if(window.site&&!await site.unlock())return;await roll([d],ms);
-  setDay(w,d,{n:m.name,m:m.id},`${WD[d-1]}요일 담당은 ${m.name} 님이에요.`);
+  const use=useDays(),was=ppl(cur['d'+d]),now=was.map(p=>p.m),taken=use.filter(x=>x!==d).flatMap(x=>ppl(cur['d'+x]).map(p=>p.m)),k=Math.min(ms.length,was.length||Math.max(1,Math.round(ms.length/use.length)));
+  const rank=m=>now.includes(m.id)?2:taken.includes(m.id)?1:0,pick=shuffle(ms).sort((a,b)=>rank(a)-rank(b)).slice(0,k);
+  if(window.site&&!await site.unlock())return;await roll([d],ms);
+  setDay(w,d,pack(pick.map(m=>({n:m.name,m:m.id}))),`${WD[d-1]}요일 담당은 ${pick.map(m=>m.name).join(', ')} 님이에요.`);
 }
 
 /* ---------- 스크랩 목록과 글 ---------- */
@@ -285,8 +297,8 @@ function vTags(){
 function vJoin(){
   if(!gate())return'';
   const m=self(),box=h=>`<section class="join">${h}</section>`;
-  if(!site.uid())return box(`<h2>로그인 / 회원가입</h2><p>Google 계정으로 로그인하고 이름만 적으면 준회원으로 가입돼요. 정회원이 수락하면 정회원이 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">읽기만 할 때는 로그인하지 않아도 돼요. Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
-  if(m)return box(`<h2>${esc(m.name)} 님은 ${isFull(m)?'정회원':'준회원'}이에요</h2>${isFull(m)?'':'<p>정회원 한 명이 수락하면 정회원이 되고 담당 뽑기에도 들어가요.</p>'}<div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div>${quit?`<div class="quit" role="group" aria-label="회원탈퇴 확인"><p><b>정말 탈퇴할까요?</b> 회원 목록에서 빠지고 로그아웃돼요. 쓴 글은 남으니, 지우고 싶은 글이 있으면 탈퇴하기 전에 먼저 지워 주세요.</p><div class="row"><button class="del" data-act="quityes">탈퇴하기</button><button data-act="quitno">취소</button></div></div>`:`<button class="txt" data-act="quit">회원탈퇴</button>`}`);
+  if(!site.uid())return box(`<h2>로그인 / 회원가입</h2><p>Google 계정으로 로그인하고 이름만 적으면 준회원으로 가입돼요. 수락을 받으면 정회원이 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">읽기만 할 때는 로그인하지 않아도 돼요. Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
+  if(m)return box(`<h2>${esc(m.name)} 님은 ${isFull(m)?'정회원':'준회원'}이에요</h2>${isFull(m)?'':'<p>수락을 받으면 정회원이 되고 담당 뽑기에도 들어가요.</p>'}<div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div>${quit?`<div class="quit" role="group" aria-label="회원탈퇴 확인"><p><b>정말 탈퇴할까요?</b> 회원 목록에서 빠지고 로그아웃돼요. 쓴 글은 남으니, 지우고 싶은 글이 있으면 탈퇴하기 전에 먼저 지워 주세요.</p><div class="row"><button class="del" data-act="quityes">탈퇴하기</button><button data-act="quitno">취소</button></div></div>`:`<button class="txt" data-act="quit">회원탈퇴</button>`}`);
   return box(`<h2>회원가입</h2><form id="joinf"><label for="joinn">이름을 적어 주세요</label><div class="add" style="margin-top:5px"><input id="joinn" autocomplete="name" maxlength="20" placeholder="예: 김가영"><button class="main">가입하기</button></div></form><p class="hint">준회원으로 가입돼요. 이 이름이 회원 목록과 글쓴이에 나와요. <button type="button" class="txt" data-act="logout">다른 계정으로 로그인</button></p>`);
 }
 async function joinAs(name){
@@ -313,9 +325,9 @@ function vMember(id){
   ${l.length?`<ul class="list">${l.map(item).join('')}</ul>`:'<div class="empty"><p>아직 쓴 글이 없어요.</p></div>'}</div>`;
 }
 function vMembers(){
-  const ms=members(),duty={},u=gate()?site.uid():'',boss=!!u&&isFull(self());
-  for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
-  const row=m=>{const mine=!!u&&m.uid===u;return`<li>${mine?`<input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="내 이름" autocomplete="off">`:`<b class="nm">${esc(m.name)}</b>`}<span class="meta">${isFull(m)?`담당 ${duty[m.id]||0}회 `:''}<a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><span class="row">${boss&&!isFull(m)?`<button class="main" data-act="accept" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님을 정회원으로 수락">정회원으로 수락</button>`:''}</span></li>`};
+  const ms=members(),duty={},u=gate()?site.uid():'',boss=!!u&&!!admins[u];
+  for(const w of Object.values(S.weeks))for(const v of Object.values(w))for(const p of ppl(v))if(p.m)duty[p.m]=(duty[p.m]||0)+1;
+  const row=m=>{const mine=!!u&&m.uid===u;return`<li>${mine?`<input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="내 이름" autocomplete="off">`:`<b class="nm">${esc(m.name)}</b>`}<span class="meta">${isAdmin(m)?'<b class="adm">관리자</b> ':''}${isFull(m)?`담당 ${duty[m.id]||0}회 `:''}<a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><span class="row">${boss&&!isFull(m)?`<button class="main" data-act="accept" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님을 정회원으로 수락">정회원으로 수락</button>`:''}${boss&&!mine&&isFull(m)?`<button class="txt" data-act="${isAdmin(m)?'revoke':'grant'}" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 님 ${isAdmin(m)?'관리자 권한 거두기':'관리자로 지정'}">${isAdmin(m)?'권한 거두기':'관리자로 지정'}</button>`:''}</span></li>`};
   const part=(h,l,empty)=>`<section><div class="head"><h2>${h}</h2><span class="meta">${l.length}명</span></div>${l.length?`<ul class="mem">${l.map(row).join('')}</ul>`:`<div class="empty"><p>${empty}</p></div>`}</section>`;
   return`<div class="band"><div class="head"><h1>회원</h1></div>${vJoin()}<div class="two tier">${part('정회원',ms.filter(isFull),'아직 정회원이 없어요.')}${part('준회원',ms.filter(m=>!isFull(m)),'지금은 준회원이 없어요.')}</div></div>`;
 }
@@ -377,7 +389,7 @@ function render(){
   const r=route(),isForm=r==='write'||r.startsWith('edit-'),v=$('#view');
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
-  dirty=false;const fresh=r!==shownRoute;if(fresh)quit=false;shownRoute=r;if(!isForm)form=null;
+  dirty=false;const fresh=r!==shownRoute;if(fresh){quit=false;if(r==='members')watchAdmin()}shownRoute=r;if(!isForm)form=null;
   $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')||r==='join'?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
   else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'||r==='join'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
@@ -386,8 +398,15 @@ function render(){
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
 const note=m=>{const n=$('#note');n.textContent=m||'';n.hidden=!m};
 
+const tier=(c,b,on,msg)=>{
+  const m=S.members[b.dataset.id],u=m?.uid;if(!u||!isAdmin(self()))return;
+  const ref=db.doc(c+'/'+u),put=x=>x?ref.set({at:Date.now()}):ref.delete();
+  save(()=>put(on),msg(m.name),()=>save(()=>put(!on),'되돌렸어요.'));
+};
 const acts={
-  accept:b=>{const m=S.members[b.dataset.id],u=m?.uid;if(!u||!isFull(self()))return;save(()=>db.doc('full/'+u).set({by:site.uid(),at:Date.now()}),`${m.name} 님을 정회원으로 수락했어요.`,()=>save(()=>db.doc('full/'+u).delete(),'되돌렸어요.'))},
+  accept:b=>tier('full',b,1,n=>`${n} 님을 정회원으로 수락했어요.`),
+  grant:b=>tier('admin',b,1,n=>`${n} 님을 관리자로 지정했어요.`),
+  revoke:b=>tier('admin',b,0,n=>`${n} 님의 관리자 권한을 거뒀어요.`),
   login:async()=>{const m=await site.login();if(m){toast(m);return}if(live.members&&!self()){if(!/^(join|members)$/.test(route())){back=route();location.hash='members'}else render();return}if(/^(join|members)$/.test(route())){render();return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
   logout:()=>{quit=false;back='';site.logout()},
   tag:b=>{tagSel=b.dataset.k;if(route()==='tags'){render();if(innerWidth<=820)$('#tagp')?.scrollIntoView()}else location.hash='tags'},
@@ -395,16 +414,16 @@ const acts={
   draw,one:b=>one(+b.dataset.d),
   use:b=>{if(!ready('config'))return;const d=+b.dataset.d,u=useDays(),n=u.includes(d)?u.filter(x=>x!==d):[...u,d].sort();if(!n.length){toast('요일을 하루 이상 남겨 주세요.');return}save(()=>db.doc('config/main').set({days:n}))},
   writeday:b=>{const d=b.dataset.d;preset={date:iso(day(week,d-1)),author:who(S.weeks[week]?.['d'+d])};location.hash='write'},
-  copy:async()=>{const w=S.weeks[week]||{},t='뉴스스크랩 담당\n'+[1,2,3,4,5,6,7].filter(d=>useDays().includes(d)||who(w['d'+d])).map(d=>{const x=day(week,d-1);return`${WD[d-1]}(${x.getMonth()+1}/${x.getDate()}) ${who(w['d'+d])||'미정'}`}).join('\n');try{await navigator.clipboard.writeText(t);toast('담당표를 복사했어요. 단체 채팅방에 붙여 넣으면 돼요.')}catch{toast('이 화면에서는 복사할 수 없어요.')}},
+  copy:async()=>{const w=S.weeks[week]||{},t='뉴스스크랩 담당\n'+[1,2,3,4,5,6,7].filter(d=>useDays().includes(d)||whos(w['d'+d])).map(d=>{const x=day(week,d-1);return`${WD[d-1]}(${x.getMonth()+1}/${x.getDate()}) ${whos(w['d'+d])||'미정'}`}).join('\n');try{await navigator.clipboard.writeText(t);toast('담당표를 복사했어요. 단체 채팅방에 붙여 넣으면 돼요.')}catch{toast('이 화면에서는 복사할 수 없어요.')}},
   field:b=>{field=b.dataset.k;if(route()==='scraps')render();else location.hash='scraps'},
   today:()=>{const t=new Date();preset={date:iso(t),author:who(S.weeks[monday(t)]?.['d'+((t.getDay()+6)%7+1)])};location.hash='write'},days:b=>{tagDays=+b.dataset.n;render()},
   add:b=>{const k=b.dataset.k,e=$('#'+k);e.insertAdjacentHTML('beforeend',rows[k](blank[k]));$('.a',e.lastElementChild).focus();keep()},
   rm:b=>{b.closest('.r').remove();keep()},
   drop:b=>{const id=form.id;if(!id&&!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 비울까요? 한 번 더 누르기';return}forget(id);form=null;shownRoute='';if(id)location.hash='scrap-'+id;else render()},
   del:async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르기';return}const id=b.dataset.id,old=copy(S.scraps[id]);if(await save(()=>db.doc('scraps/'+id).delete(),'글을 지웠어요.',()=>save(()=>db.doc('scraps/'+id).set(old),'되돌렸어요.')))location.hash='scraps'},
-  quit:()=>{const m=self();if(!m)return;if(isFull(m)&&fulls().length<2){toast('정회원이 한 명뿐이라 탈퇴할 수 없어요. 다른 회원을 먼저 정회원으로 수락해 주세요.');return}quit=true;render();$('[data-act=quitno]')?.focus()},
+  quit:()=>{const m=self();if(!m)return;if(isAdmin(m)&&Object.keys(admins).length<2){toast('관리자가 한 명뿐이라 탈퇴할 수 없어요. 다른 정회원을 먼저 관리자로 지정해 주세요.');return}quit=true;render();$('[data-act=quitno]')?.focus()},
   quitno:()=>{quit=false;render()},
-  quityes:async()=>{const m=self();if(!m)return;if(isFull(m)&&fulls().length<2){quit=false;render();toast('정회원이 한 명뿐이라 탈퇴할 수 없어요.');return}if(!await save(()=>{const x=db.batch();x.delete(db.doc('members/'+m.id));if(isFull(m))x.delete(db.doc('full/'+m.uid));return x.commit()},'탈퇴했어요. 그동안 고마웠어요.'))return;quit=false;back='';await site.logout();render()},
+  quityes:async()=>{const m=self();if(!m)return;if(isAdmin(m)&&Object.keys(admins).length<2){quit=false;render();toast('관리자가 한 명뿐이라 탈퇴할 수 없어요.');return}if(!await save(()=>{const x=db.batch();x.delete(db.doc('members/'+m.id));if(isFull(m))x.delete(db.doc('full/'+m.uid));if(isAdmin(m))x.delete(db.doc('admin/'+m.uid));return x.commit()},'탈퇴했어요. 그동안 고마웠어요.'))return;quit=false;back='';await site.logout();render()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='joinf')joinAs($('#joinn').value.replace(/\s+/g,' ').trim());if(e.target.id==='wf')submit()});
@@ -412,14 +431,14 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(e.target.matches('.day input,.mem input'))e.target.blur();else if(e.target.matches('#wf input'))e.preventDefault()}});
 document.addEventListener('change',e=>{
   const t=e.target;if(t.id==='writer'){writer=t.value;$('#list').innerHTML=listHtml()}if(t.id==='kind'){kind=t.value;$('#list').innerHTML=listHtml()}
-  if(t.dataset.day){const d=+t.dataset.day;if(!ready('weeks','members')){render();return}setDay(week,d,link(t.value),`${WD[d-1]}요일 담당자를 고쳤어요.`)}
+  if(t.dataset.day){const d=+t.dataset.day;if(!ready('weeks','members')){render();return}const l=ppl(S.weeks[week]?.['d'+d]),seen=new Set();at=l.findIndex(p=>who(p)===t.defaultValue);l.splice(at<0?l.length:at,at<0?0:1,...t.value.split(/[,、]/).map(x=>x.trim()).filter(Boolean).map(link));setDay(week,d,pack(l.filter(p=>!seen.has(who(p))&&seen.add(who(p)))),`${WD[d-1]}요일 담당자를 고쳤어요.`).then(()=>{const a=document.activeElement;if(route()==='week'&&a?.matches?.('[data-day]')&&a.value===a.defaultValue){const k=a.id;a.blur();render();$('#'+k)?.focus()}})}
   if(t.dataset.mem){const id=t.dataset.mem,old=S.members[id]?.name,n=t.value.trim();if(!n||!old||n===old){t.value=old||'';return}
     if(members().some(m=>m.name===n)){t.value=old;toast('이미 있는 이름이에요.');return}
     save(()=>db.doc('members/'+id).update({name:n}),'이름을 고쳤어요.',()=>save(()=>db.doc('members/'+id).update({name:old}),'되돌렸어요.')).then(ok=>{if(!ok)t.value=old})}
 });
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},150));
 addEventListener('hashchange',render);
-window.site?.onUser?.(()=>{if($('#wf')){$('#send').textContent=sendText(form?.id);$('#acct').innerHTML=acct();$('#f-me').textContent='';$('#f-me').innerHTML=meText(form?.id)}else render()});
+window.site?.onUser?.(()=>{resetAdmin();if($('#wf')){$('#send').textContent=sendText(form?.id);$('#acct').innerHTML=acct();$('#f-me').textContent='';$('#f-me').innerHTML=meText(form?.id)}else render()});
 
 async function start(d){
   if(d?.form){drafts[d.id]=d.form}if(d?.week)week=d.week;if(d?.tag)tagSel=d.tag;
@@ -429,6 +448,7 @@ async function start(d){
   claude.use('user').then(async u=>{if(u&&await u.can('data.write')===false){document.body.classList.add('ro');document.head.insertAdjacentHTML('beforeend','<style>.day input,.mem input{pointer-events:none}</style>');note('지금은 읽기만 할 수 있어요. 글을 쓰려면 홈페이지 주인에게 편집 권한을 받아 주세요.')}}).catch(()=>{});
   db=await claude.use('db').catch(()=>null);
   if(!db){clearTimeout(timer);state='off';note(window.site?.offMsg||'저장된 내용을 보려면 Claude에 로그인한 뒤 다시 열어 주세요.');render();return}
+  watchAdmin();
   for(const c of Object.keys(S))db.collection(c).onSnapshot(s=>{
     S[c]=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
     if(!s.metadata.fromCache)live[c]=true;
@@ -444,7 +464,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>
 {
-const cur='65b3bba3934e';
+const cur='dea7933c6674';
 const check=async()=>{try{
   if(document.hidden)return;
   const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
