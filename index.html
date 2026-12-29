@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
-:root{color-scheme:light;--bg:light-dark(#fff,#101218);--ink:light-dark(#15171c,#eceef4);--sub:light-dark(#555b68,#a5abba);--line:light-dark(#d9dce3,#323743);--field:light-dark(#fff,#191c25);--hero:light-dark(#1b3fd6,#1a2f94);--edge:#ffffff88;--main:light-dark(#ffe14a,#e9cb3c);--on:#15171c;--link:light-dark(#1b3fd6,#9db1ff);--hl:light-dark(#ffe14a,#e9cb3c);--dark:#15171c;--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--red:light-dark(#b3261e,#ff9c93)}
+:root{color-scheme:light;--bg:light-dark(#fff,#101218);--ink:light-dark(#15171c,#eceef4);--sub:light-dark(#555b68,#a5abba);--line:light-dark(#d9dce3,#323743);--field:light-dark(#fff,#191c25);--hero:light-dark(#12277f,#12205f);--edge:#ffffff88;--main:light-dark(#ffe14a,#e9cb3c);--on:#15171c;--link:light-dark(#1a37a8,#9db1ff);--hl:light-dark(#ffe14a,#e9cb3c);--dark:#15171c;--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--red:light-dark(#b3261e,#ff9c93)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -93,8 +93,9 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 @media(max-width:600px){.hm>div{display:block}.hm>div>.row{margin-top:14px}.wk li{display:block;padding:7px 2px;text-align:center;line-height:1.4}.wk b{display:block;font-size:13px}.wk span{font-size:14px}.wk small{display:block;font-size:11px;margin:0;line-height:1.3}}
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
+.join{max-width:560px;margin-inline:0!important;display:grid;gap:18px;justify-items:start}.join form{width:100%}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}#me{font-weight:600}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
-<header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
+<header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members">회원</a><a href="#join" id="me" hidden>로그인</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
 <main id="view"><div class="band"><p>불러오는 중이에요.</p></div></main>
 <datalist id="names"></datalist>
@@ -147,7 +148,8 @@ let db=null,week=monday(new Date()),tagSel='',tagDays=0,q='',kind='',field='',wr
 /* ---------- 데이터 ---------- */
 const members=()=>Object.entries(S.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.at||0)-(b.at||0)||a.id.localeCompare(b.id));
 const who=p=>p?(S.members[p.m]?.name||p.n||''):'';
-const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s&&!!site.uid()&&(s.uid||site.uid())===site.uid();
+const gate=()=>!!window.site?.login,mine=s=>!gate()||!!s?.uid&&s.uid===site.uid();
+const self=()=>gate()&&site.uid()?members().find(m=>m.uid===site.uid()):null;let back='';
 const link=n=>{n=n.trim();const m=members().find(x=>x.name===n);return{n,m:m?m.id:''}};
 const scraps=()=>Object.entries(S.scraps).map(([id,s])=>({id,...s})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 const useDays=()=>{const d=arr(S.config.main?.days);return d.length?d:[1,2,3,4,5]};
@@ -260,6 +262,22 @@ function vTags(){
   ${r.length||sel?`<div class="two"><div>${r.length?rankRows(r):'<div class="empty"><p>이 기간에는 올라온 용어가 없어요.</p></div>'}</div><div id="tagp">${sel?`<div class="panel"><h2>${esc(sel.name)}</h2><p class="meta">스크랩 ${sel.n}건에 나왔어요</p><dl>${sel.defs.filter(x=>x.d).map(x=>`<div><dd>${esc(x.d)}</dd><div class="meta">${esc(who(x.s.author)||'이름 없음')}, <a href="#scrap-${esc(x.s.id)}">${esc(x.s.title)}</a></div></div>`).join('')||'<p class="meta">아직 적힌 설명이 없어요.</p>'}</dl></div><section style="margin-top:28px"><h2>이 용어가 나온 스크랩</h2><ul class="list">${list.map(item).join('')}</ul></section>`:'<div class="empty"><p>해시태그를 누르면 용어 설명과 그 용어가 나온 스크랩을 볼 수 있어요.</p></div>'}</div></div>`:'<div class="empty"><p>스크랩에 핵심 용어를 적으면 해시태그가 되어 많이 나온 순서로 여기에 모여요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</div>`;
 }
 
+/* ---------- 로그인과 가입 ---------- */
+function vJoin(){
+  if(!gate())return vHome();
+  const m=self(),free=members().filter(x=>!x.uid),box=h=>`<div class="band"><div class="join">${h}</div></div>`;
+  if(!site.uid())return box(`<h1>로그인 / 회원가입</h1><p>Google 계정으로 시작해요. 처음이면 이름만 정하면 가입이 끝나요. 읽기만 할 때는 로그인하지 않아도 돼요.</p><button class="main" data-act="login">Google 계정으로 시작하기</button><p class="hint">Google 계정 이름과 메일은 홈페이지에 나오지 않아요.</p>`);
+  if(m)return box(`<h1>${esc(m.name)} 님, 반가워요</h1><p>가입이 끝났어요. 글을 쓰면 이 이름으로 올라가요.</p><div class="row"><a class="btn main" href="#write">스크랩 쓰기</a><a class="btn" href="#member-${esc(m.id)}">내가 쓴 글 보기</a><button data-act="logout">로그아웃</button></div><p class="hint">이름은 <a href="#members">회원</a> 메뉴에서 고칠 수 있어요.</p>`);
+  return box(`<h1>회원가입</h1>${free.length?`<h2>본인 이름을 골라 주세요</h2><div class="row">${free.map(x=>`<button class="chip" data-act="claim" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}<form id="joinf"><label for="joinn">${free.length?'목록에 없으면 이름을 적어 주세요':'이름을 적어 주세요'}</label><div class="add" style="margin-top:5px"><input id="joinn" autocomplete="name" maxlength="20" placeholder="예: 김가영"><button class="main">가입하기</button></div></form><p class="hint">이 이름이 회원 목록과 글쓴이에 나와요. <button type="button" class="txt" data-act="logout">다른 계정으로 로그인</button></p>`);
+}
+async function joinAs(id,name){
+  if(!ready('members')||self())return;
+  if(!id){if(!name){toast('이름을 적어 주세요.');return}const x=members().find(m=>m.name===name);if(x?.uid){toast('이미 가입한 이름이에요. 구분할 수 있게 다르게 적어 주세요.');return}if(x)id=x.id}
+  const uid_=site.uid(),ok=await save(()=>id?db.doc('members/'+id).update({uid:uid_}):db.doc('members/'+uid()).set({name,at:Date.now(),uid:uid_}),'가입했어요. 반가워요!');
+  if(!ok)return;document.activeElement?.blur();
+  if(back){const b=back;back='';location.hash=b}else render()
+}
+
 /* ---------- 회원 ---------- */
 const by=m=>scraps().filter(s=>s.author?.m?s.author.m===m.id:who(s.author)===m.name);
 function vDay(d){
@@ -277,7 +295,7 @@ function vMember(id){
 function vMembers(){
   const ms=members(),duty={};
   for(const w of Object.values(S.weeks))for(const p of Object.values(w))if(p?.m)duty[p.m]=(duty[p.m]||0)+1;
-  return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div><div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"><span class="meta">담당 ${duty[m.id]||0}회 <a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px"><b>글 보기</b>를 누르면 그 회원이 쓴 글만 모아 볼 수 있어요. 이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
+  return`<div class="band"><div class="head"><h1>회원</h1><span class="meta">${ms.length}명</span></div><div class="two"><div>${ms.length?`<ul class="mem">${ms.map(m=>`<li><input id="m-${esc(m.id)}" data-mem="${esc(m.id)}" value="${esc(m.name)}" aria-label="회원 이름" autocomplete="off"${gate()&&m.uid&&m.uid!==site.uid()?' readonly title="가입한 회원은 본인만 이름을 고칠 수 있어요"':''}><span class="meta">${m.uid?'<b class="fld">가입함</b>':''}담당 ${duty[m.id]||0}회 <a class="wr" href="#member-${esc(m.id)}" aria-label="${esc(m.name)} 님이 쓴 글 보기">글 ${by(m).length}건 보기</a></span><button class="txt del w" data-act="delm" data-id="${esc(m.id)}">빼기</button></li>`).join('')}</ul>`:'<div class="empty"><p>아직 회원이 없어요.</p></div>'}</div><div>${addForm}<p class="hint" style="margin-top:14px"><b>글 보기</b>를 누르면 그 회원이 쓴 글만 모아 볼 수 있어요. 가입한 회원의 이름은 본인만 고칠 수 있어요. 이름을 고치면 담당표와 글쓴이 이름도 함께 바뀌어요. 회원을 빼도 이미 정한 담당과 올린 글은 남아요.</p></div></div></div>`;
 }
 
 /* ---------- 쓰기 ---------- */
@@ -288,7 +306,8 @@ const rows={
   orgs:o=>`<div class="r org1"><select class="a" aria-label="기관 종류">${KINDS.map(k=>`<option${k===o.k?' selected':''}>${k}</option>`).join('')}</select><input class="b" aria-label="기관 이름" placeholder="기관 이름" value="${esc(o.n)}"><button type="button" class="txt del" data-act="rm">지우기</button></div>`,
   topics:t=>`<div class="r topic"><textarea class="a" rows="1" aria-label="토론 주제" placeholder="함께 이야기해 볼 질문">${esc(t)}</textarea><button type="button" class="txt del" data-act="rm">지우기</button></div>`};
 const blank={terms:{t:'',d:''},orgs:{k:'기업',n:''},topics:''};
-const sendText=id=>id?'고친 내용 저장':gate()&&!site.uid()?'Google 로그인하고 올리기':'올리기';
+const sendText=id=>id?'고친 내용 저장':!gate()||self()?'올리기':site.uid()?'이름 정하고 올리기':'Google 로그인하고 올리기';
+const meText=id=>esc(id?who(S.scraps[id]?.author):self()?.name||(site.uid()?'가입하면 정한 이름이 나와요':'로그인하면 내 이름이 나와요'));
 const acct=()=>!gate()?'':site.uid()?`${esc(site.who())} 계정으로 로그인했어요. <button type="button" class="txt" data-act="logout">로그아웃</button>`:'올린 글은 로그인한 본인만 고치고 지울 수 있어요. 계정 이름과 메일은 글에 나오지 않아요.';
 function openForm(id){
   const s=S.scraps[id];
@@ -304,10 +323,10 @@ function openForm(id){
   ${sec('terms','핵심 용어','적은 용어는 자동으로 해시태그가 돼요.','용어 추가')}
   ${sec('orgs','관련 기관','기업, 공기업, 공공기관 중에서 골라 적어 주세요.','기관 추가')}
   ${sec('topics','토론 주제','기사를 읽고 나눌 만한 질문을 적어 주세요.','주제 추가')}</div>
-  <div class="side"><h2>작성 정보</h2><label>분야<select id="f-field"><option value="">분야를 골라 주세요</option>${FIELDS.map(k=>`<option${k===f.field?' selected':''}>${k}</option>`).join('')}</select></label><label>쓴 사람<input id="f-author" list="names" autocomplete="off" value="${esc(f.author)}"></label><label>스크랩 날짜<input id="f-date" type="date" value="${esc(f.date)}"></label><label>언론사<input id="f-source" value="${esc(f.source)}"></label><label>기사 링크<input id="f-url" type="url" inputmode="url" placeholder="https://" value="${esc(f.url)}"></label>
+  <div class="side"><h2>작성 정보</h2><label>분야<select id="f-field"><option value="">분야를 골라 주세요</option>${FIELDS.map(k=>`<option${k===f.field?' selected':''}>${k}</option>`).join('')}</select></label>${gate()?`<div class="lab">쓴 사람<p id="f-me">${meText(id)}</p></div>`:`<label>쓴 사람<input id="f-author" list="names" autocomplete="off" value="${esc(f.author)}"></label>`}<label>스크랩 날짜<input id="f-date" type="date" value="${esc(f.date)}"></label><label>언론사<input id="f-source" value="${esc(f.source)}"></label><label>기사 링크<input id="f-url" type="url" inputmode="url" placeholder="https://" value="${esc(f.url)}"></label>
   <p id="err" role="alert" style="color:var(--red)" hidden></p><button class="main" id="send">${sendText(id)}</button><button type="button" data-act="drop">${id?'고치지 않고 나가기':'쓰던 글 비우기'}</button><p class="hint">쓰던 글은 이 기기에 임시로 남아 있어요.</p><p class="hint" id="acct">${acct()}</p></div></div></form>`;
 }
-const collect=()=>({field:$('#f-field').value,title:$('#f-title').value,body:$('#f-body').value,author:$('#f-author').value,date:$('#f-date').value,source:$('#f-source').value,url:$('#f-url').value,
+const collect=()=>({field:$('#f-field').value,title:$('#f-title').value,body:$('#f-body').value,author:$('#f-author')?.value||'',date:$('#f-date').value,source:$('#f-source').value,url:$('#f-url').value,
   terms:$$('#terms .r').map(r=>({t:$('.a',r).value,d:$('.b',r).value})),orgs:$$('#orgs .r').map(r=>({k:$('.a',r).value,n:$('.b',r).value})),topics:$$('#topics .r').map(r=>$('.a',r).value)});
 function keep(){if(form&&$('#wf')){drafts[form.id]=collect();store('draft-'+form.id,drafts[form.id])}}
 function forget(id){delete drafts[id];store('draft-'+id)}
@@ -316,12 +335,13 @@ async function submit(){
   if(!f.title.trim())return bad('뉴스 제목을 적어 주세요.','#f-title');
   if(!f.body.trim())return bad('스크랩 내용을 적어 주세요.','#f-body');
   if(!f.field)return bad('분야를 골라 주세요.','#f-field');
-  if(!f.author.trim())return bad('쓴 사람을 적어 주세요.','#f-author');
+  if(!gate()&&!f.author.trim())return bad('쓴 사람을 적어 주세요.','#f-author');
   if(!okDate(f.date))return bad('스크랩 날짜를 골라 주세요.','#f-date');
   if(!ready('scraps','members'))return;
   if(gate()&&!site.uid()){const m=await site.login();if(m){err.textContent=m;err.hidden=false;return}}
+  if(gate()&&!id&&!self()){keep();back='write';toast('이름을 정하면 쓰던 글로 돌아가요.');location.hash='join';return}
   err.hidden=true;const sid=id||uid(),old=S.scraps[id],btn=$('#send');btn.disabled=true;
-  const name=f.author.trim(),author=old&&who(old.author)===name?copy(old.author):link(name);
+  const name=f.author.trim(),i=self(),author=gate()?(old?copy(old.author):{n:i.name,m:i.id}):old&&who(old.author)===name?copy(old.author):link(name);
   const doc={title:f.title.replace(/\s+/g,' ').trim(),body:f.body.trim(),author,field:f.field,date:f.date,source:f.source.trim(),url:f.url.trim(),
     terms:f.terms.map(t=>({t:t.t.replace(/^[#\s]+/,'').trim(),d:t.d.trim()})).filter(t=>t.t),orgs:f.orgs.map(o=>({k:o.k,n:o.n.trim()})).filter(o=>o.n),topics:f.topics.map(t=>t.trim()).filter(Boolean),at:old?.at||Date.now(),up:Date.now(),...(gate()?{uid:site.uid()}:{})};
   if(await save(()=>db.doc('scraps/'+sid).set(doc),id?'고친 내용을 저장했어요.':'스크랩을 올렸어요.')){forget(id);form=null;S.scraps={...S.scraps,[sid]:doc};location.hash='scrap-'+sid}
@@ -332,13 +352,14 @@ async function submit(){
 const route=()=>location.hash.slice(1)||'home';
 let shownRoute='';
 function render(){
+  if(gate()){const m=self(),e=$('#me');e.hidden=false;e.textContent=m?m.name+' 님':site.uid()?'가입하기':'로그인'}
   const r=route(),isForm=r==='write'||r.startsWith('edit-'),v=$('#view');
   if(isForm&&r===shownRoute&&$('#wf'))return;
   if(r===shownRoute&&(rolling||(v.contains(document.activeElement)&&document.activeElement.matches('input')))){dirty=true;return}
   dirty=false;const fresh=r!==shownRoute;shownRoute=r;if(!isForm)form=null;
   $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
-  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
+  else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='join'?vJoin():r==='members'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
   if(fresh)scrollTo(0,0);
 }
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
@@ -353,8 +374,9 @@ async function addMembers(){
   if(done===ns.length){e.value='';e.blur();toast(`${done}명을 추가했어요.`);render()}
 }
 const acts={
-  login:async()=>{const m=await site.login();if(m){toast(m);return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
-  logout:()=>site.logout(),
+  claim:b=>joinAs(b.dataset.id),
+  login:async()=>{const m=await site.login();if(m){toast(m);return}if(live.members&&!self()){if(route()!=='join'){back=route();location.hash='join'}else render();return}if(route()==='join'){render();return}const id=route().replace(/^(scrap|edit)-/,'');if(S.scraps[id]&&!mine(S.scraps[id]))toast('이 글을 쓴 계정이 아니에요. 로그인은 됐어요.')},
+  logout:()=>{back='';site.logout()},
   tag:b=>{tagSel=b.dataset.k;if(route()==='tags'){render();if(innerWidth<=820)$('#tagp')?.scrollIntoView()}else location.hash='tags'},
   move:b=>{week=iso(day(week,+b.dataset.n));render()},now:()=>{week=monday(new Date());render()},
   draw,one:b=>one(+b.dataset.d),
@@ -367,10 +389,10 @@ const acts={
   rm:b=>{b.closest('.r').remove();keep()},
   drop:b=>{const id=form.id;if(!id&&!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 비울까요? 한 번 더 누르기';return}forget(id);form=null;shownRoute='';if(id)location.hash='scrap-'+id;else render()},
   del:async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르기';return}const id=b.dataset.id,old=copy(S.scraps[id]);if(await save(()=>db.doc('scraps/'+id).delete(),'글을 지웠어요.',()=>save(()=>db.doc('scraps/'+id).set(old),'되돌렸어요.')))location.hash='scraps'},
-  delm:b=>{const id=b.dataset.id,old=copy(S.members[id]);save(()=>db.doc('members/'+id).delete(),`${old.name} 님을 뺐어요.`,()=>save(()=>db.doc('members/'+id).set(old),'되돌렸어요.'))}
+  delm:b=>{const id=b.dataset.id,old=copy(S.members[id]);if(gate()&&old.uid){if(!site.uid()){toast('가입한 회원을 빼려면 먼저 로그인해 주세요.');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 뺄까요?';return}save(()=>db.doc('members/'+id).delete(),`${old.name} 님을 뺐어요.`);return}save(()=>db.doc('members/'+id).delete(),`${old.name} 님을 뺐어요.`,()=>save(()=>db.doc('members/'+id).set(old),'되돌렸어요.'))}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='addm')addMembers();if(e.target.id==='wf')submit()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='addm')addMembers();if(e.target.id==='joinf')joinAs('',$('#joinn').value.replace(/\s+/g,' ').trim());if(e.target.id==='wf')submit()});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=listHtml()}else if(e.target.closest('#wf'))keep()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(e.target.matches('.day input,.mem input'))e.target.blur();else if(e.target.matches('#wf input'))e.preventDefault()}});
 document.addEventListener('change',e=>{
@@ -382,7 +404,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},150));
 addEventListener('hashchange',render);
-window.site?.onUser?.(()=>{if($('#wf')){$('#send').textContent=sendText(form?.id);$('#acct').innerHTML=acct()}else render()});
+window.site?.onUser?.(()=>{if($('#wf')){$('#send').textContent=sendText(form?.id);$('#acct').innerHTML=acct();$('#f-me').textContent='';$('#f-me').innerHTML=meText(form?.id)}else render()});
 
 async function start(d){
   if(d?.form){drafts[d.id]=d.form}if(d?.week)week=d.week;if(d?.tag)tagSel=d.tag;
@@ -397,6 +419,7 @@ async function start(d){
     if(!s.metadata.fromCache)live[c]=true;
     if(c==='members'){$('#names').innerHTML=members().map(m=>`<option value="${esc(m.name)}">`).join('')}
     if(state==='load'&&Object.keys(S).every(x=>live[x])){state='on';clearTimeout(timer);if(/불러오지/.test($('#note').textContent))note('')}
+    if(c==='members'&&gate()&&$('#wf')){$('#send').textContent=sendText(form?.id);$('#f-me').innerHTML=meText(form?.id)}
     render();
   },()=>{clearTimeout(timer);state='off';note('저장소와 연결이 끊겼어요. 페이지를 새로 열어 주세요.');render()});
 }
