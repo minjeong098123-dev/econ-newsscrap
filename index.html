@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
-:root{color-scheme:light;--bg:light-dark(#fff,#101218);--ink:light-dark(#15171c,#eceef4);--sub:light-dark(#555b68,#a5abba);--line:light-dark(#d9dce3,#323743);--field:light-dark(#fff,#191c25);--hero:light-dark(#12277f,#12205f);--edge:#ffffff88;--main:light-dark(#ffe14a,#e9cb3c);--on:#15171c;--link:light-dark(#1a37a8,#9db1ff);--hl:light-dark(#ffe14a,#e9cb3c);--dark:#15171c;--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--red:light-dark(#b3261e,#ff9c93)}
+:root{color-scheme:light;--bg:light-dark(#fff,#101218);--ink:light-dark(#202124,#e8eaed);--sub:light-dark(#5f6368,#9aa0a6);--line:light-dark(#dadce0,#3c4043);--field:light-dark(#fff,#191c25);--hero:light-dark(#1a73e8,#174ea6);--edge:#ffffff88;--main:light-dark(#1a73e8,#8ab4f8);--on:light-dark(#fff,#202124);--link:light-dark(#1967d2,#8ab4f8);--hl:#fdd663;--dark:#15171c;--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--red:light-dark(#c5221f,#f28b82)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -24,11 +24,11 @@ button:hover,.btn:hover{border-color:currentColor}
 :focus-visible{outline:3px solid var(--hl);outline-offset:2px;box-shadow:0 0 0 2px #15171c}
 .band{padding-block:clamp(28px,4vw,56px)}.band>*,header>*{max-width:1180px;margin-inline:auto}
 .band,header{padding-inline:max(4vw,16px)}
-header,.hero{background:var(--hero);color:#fff}
-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:12px;border-bottom:1px solid var(--edge)}
-header a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header{background:var(--bg)}.hero{background:var(--hero);color:#fff}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:12px;}
+header a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 header a.logo{font:700 19px var(--f);margin-right:auto}
-header a.on{box-shadow:inset 0 -3px var(--hl)}
+header a.on{box-shadow:inset 0 -3px var(--link);color:var(--link)}.hero .main{background:#fbbc04;border-color:#fbbc04;color:#202124}
 header a.btn{background:var(--main);color:var(--on);border:0;font-weight:600}
 .hero .top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -88,16 +88,25 @@ form label,.lab{display:block;font-weight:600;font-size:15px}label>input,label>t
 .wk span{font-weight:600}.wk small{font-size:13px;margin-left:auto}.wk small a{color:inherit;display:inline-block;padding:6px 0;margin:-6px 0}.wk .on{background:#fff;color:var(--dark)}
 .hv .band+.band{padding-block:30px 48px}.hv h2{font-size:22px}.hv .two .head{margin-bottom:10px}
 .hv .list li{padding:0}.hv .list .t{display:flex;gap:12px;align-items:baseline;padding:14px 0;font-size:clamp(20px,2vw,23px);line-height:1.4}
-.hv .list .f{flex:none;min-width:58px;padding:2px 8px;border-radius:6px;background:light-dark(#e6ebff,#26315c);color:var(--link);font-size:15px;font-weight:600;letter-spacing:0;text-align:center;text-decoration:none}
+.hv .list .f{flex:none;min-width:58px;padding:2px 8px;border-radius:6px;background:light-dark(#e8f0fe,#28354d);color:var(--link);font-size:15px;font-weight:600;letter-spacing:0;text-align:center;text-decoration:none}
 .hv .rank button{font-size:20px;padding-block:11px;align-items:center}.hv .rank .b i{inset:0 auto 0 0}.hv .rank .b span{display:block;padding:4px 10px;font-weight:700}
 @media(max-width:600px){.hm>div{display:block}.hm>div>.row{margin-top:14px}.wk li{display:block;padding:7px 2px;text-align:center;line-height:1.4}.wk b{display:block;font-size:13px}.wk span{font-size:14px}.wk small{display:block;font-size:11px;margin:0;line-height:1.3}}
 @media(max-width:600px){header nav::after{content:"";order:1;flex-basis:100%}#q{flex-basis:100%!important}#writer,#kind{flex:1}}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wr{display:inline-block;padding:10px 4px;margin-left:6px}
 .join{max-width:560px;margin-inline:0!important;display:grid;gap:18px;justify-items:start}.join form{width:100%}#f-me{margin-top:5px;padding:9px 12px;border-radius:8px;background:light-dark(#f1f3f8,#23283a);font-weight:400;font-size:16px}.mem input[readonly]{border-color:#0000;background:none}#me{font-weight:600}
+.c1{--c:light-dark(#1967d2,#aecbfa);--t:light-dark(#e8f0fe,#28354d)}.c2{--c:light-dark(#c5221f,#f6aea9);--t:light-dark(#fce8e6,#4a2c2a)}.c3{--c:light-dark(#8a4600,#fde293);--t:light-dark(#fef7e0,#453a1c)}.c4{--c:light-dark(#137333,#a8dab5);--t:light-dark(#e6f4ea,#24402c)}
+.fld.c1,.fld.c2,.fld.c3,.fld.c4{color:var(--c)}.hv .list .f:is(.c1,.c2,.c3,.c4){color:var(--c);background:var(--t)}
+.rank li:nth-child(4n+1) .b i{background:light-dark(#aecbfa,#2b4a7d)}.rank li:nth-child(4n+2) .b i{background:light-dark(#f6aea9,#7a3530)}.rank li:nth-child(4n+3) .b i{background:light-dark(#fde293,#6b5a1a)}.rank li:nth-child(4n) .b i{background:light-dark(#a8dab5,#2c5c3a)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px}.ft{max-width:1180px;margin-inline:auto;padding:30px 0;display:flex;flex-wrap:wrap;gap:16px 56px;align-items:center;width:calc(100% - 2*max(4vw,16px))}.ft .row{margin-left:auto}
+.fl{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}.fl img{height:44px}
+.ft dl{display:grid;gap:6px}.ft dl div{display:flex;gap:12px}.ft dt{font-size:15px;font-weight:500;padding-right:12px;border-right:1px solid var(--line);line-height:1.2;align-self:center}
+footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line);text-align:center;font-size:13px;padding:14px 16px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members">회원</a><a href="#join" id="me" hidden>로그인</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
 <div id="note" role="status" hidden></div>
 <main id="view"><div class="band"><p>불러오는 중이에요.</p></div></main>
+<footer id="foot"></footer>
 <datalist id="names"></datalist>
 <div id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-app-compat.js" integrity="sha384-+qAK62g9QN3/svEPVxD7iHwif8nebCQV1sf/iTpd2MAi6+M44jT/dtvLhVKmWuwg" crossorigin="anonymous"></script>
@@ -171,7 +180,11 @@ const copy=x=>JSON.parse(JSON.stringify(x??{}));
 
 /* ---------- 화면 조각 ---------- */
 const tagBtns=s=>{const seen={};return`<div class="tags">${arr(s.terms).filter(t=>key(t.t)&&!seen[key(t.t)]&&(seen[key(t.t)]=1)).map(t=>`<button class="tag" data-act="tag" data-k="${esc(key(t.t))}">${esc(label(t.t))}</button>`).join('')}</div>`};
-const meta=s=>(s.field?`<b class="fld">${esc(s.field)}</b>`:'')+[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
+/* 하단 정보: 빈 칸은 화면에 나오지 않아요. sns 예: [['인스타그램','https://...']] */
+const FOOT={name:'경제소학회',logo:'',address:'',contact:'',sns:[]};
+$('#foot').innerHTML=`<div class="ft"><a class="fl" href="#home">${FOOT.logo?`<img src="${esc(FOOT.logo)}" alt="">`:''}<span>${esc(FOOT.name)}</span></a><dl>${[['발행',FOOT.name],['주소',FOOT.address],['문의',FOOT.contact]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${FOOT.sns.length?`<div class="row">${FOOT.sns.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join('')}</div>`:''}</div><p>COPYRIGHT © ${new Date().getFullYear()} ${esc(FOOT.name)}. ALL RIGHTS RESERVED.</p>`;
+const fc=f=>'c'+({경제:1,국제:1,'IT과학':1,'IT·과학':1,정치:2,스포츠:2,문화:3,외신:3,사회:4,지역:4}[f]||1);
+const meta=s=>(s.field?`<b class="fld ${fc(s.field)}">${esc(s.field)}</b>`:'')+[who(s.author),nice(s.date),s.source].filter(Boolean).map(esc).join(' · ');
 const item=s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${esc(s.title)}</a><div class="meta">${meta(s)}</div><p>${esc(s.body)}</p>${tagBtns(s)}</li>`;
 const rankRows=r=>`<ol class="rank">${r.map((e,i)=>`<li><button data-act="tag" data-k="${esc(e.k)}" aria-pressed="${route()==='tags'&&e.k===tagSel}"><span class="n">${i+1}</span><span class="b"><i style="width:${e.n/r[0].n*100}%"></i><span>${esc(e.name)}</span></span><span>${e.n}건</span></button></li>`).join('')}</ol>`;
 const addForm=`<form id="addm" class="w"><label for="newm">회원 이름 추가</label><div class="add" style="margin-top:5px"><input id="newm" placeholder="쉼표로 구분하면 여러 명을 한 번에 넣어요" autocomplete="off"><button class="main">추가</button></div></form>`;
@@ -184,7 +197,7 @@ function vHome(){
   return`<div class="hv"><div class="hero band"><div class="hm"><div><p>${nice(today)}</p><h1>${title}</h1>
   <div class="row">${name||!use.includes(n)?`<button class="main w" data-act="today">${done.length?'스크랩 더 쓰기':'오늘 스크랩 쓰기'}</button><a class="btn ghost" href="#week">담당표 보기</a>`:'<a class="btn main" href="#week">담당표에서 뽑기</a>'}</div></div>
   <ul class="wk" aria-label="이번 주 담당">${shown.map(d=>{const k=iso(day(mon,d-1)),c=all.filter(s=>s.date===k).length;return`<li${k===today?' class="on" aria-current="date"':''}><b>${WD[d-1]}</b><span>${esc(who(w['d'+d]))||'미정'}</span><small>${c?`<a href="#day-${k}" aria-label="${nice(k)}에 올린 글 ${c}개 보기">${c}개 올렸어요</a>`:''}</small></li>`}).join('')}</ul></div></div>
-  <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,8).map(s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${s.field?`<span class="f">${esc(s.field)}</span> `:''}<span>${esc(s.title)}</span></a></li>`).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
+  <div class="band"><div class="two"><section><div class="head"><h2>최근 스크랩</h2><a href="#scraps">모두 보기</a></div>${all.length?`<ul class="list">${all.slice(0,8).map(s=>`<li><a class="t" href="#scrap-${esc(s.id)}">${s.field?`<span class="f ${fc(s.field)}">${esc(s.field)}</span> `:''}<span>${esc(s.title)}</span></a></li>`).join('')}</ul>`:'<div class="empty"><p>첫 스크랩을 기다리고 있어요.</p><a class="btn w" href="#write">스크랩 쓰기</a></div>'}</section>
   <section style="margin:0"><div class="head"><h2>많이 나온 용어</h2><a href="#tags">핵심 용어 페이지</a></div>${top.length?rankRows(top):'<div class="empty"><p>스크랩에 핵심 용어를 적으면 여기에 모여요.</p></div>'}</section></div></div></div>`;
 }
 
