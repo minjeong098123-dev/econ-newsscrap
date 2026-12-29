@@ -111,7 +111,7 @@ footer>p{background:light-dark(#f1f3f4,#1b1d22);border-top:1px solid var(--line)
 .rd{padding-block:18px 28px}.rd .two{position:relative;gap:14px 48px}.rd h1{font-size:clamp(24px,2.6vw,32px);line-height:1.35}.rd .rh .meta{margin-top:6px}
 .act{display:flex;gap:4px;justify-content:flex-end}.act a,.act button{border:0;background:none;padding:0 8px;min-height:32px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:var(--sub);text-decoration:none}.act a:hover,.act button:hover{text-decoration:underline}
 .rd .body{line-height:1.75}.rs h2{font-size:18px;margin-bottom:6px}.rs section+section{margin-top:18px}.rs .defs{gap:9px;margin-top:0}.rs dt{font-size:16px}.rs dd{font-size:16px;line-height:1.55}.rs .org{gap:2px 12px}.rs .org dt{font-size:15px;line-height:1.65}.rs .q li{padding:7px 0;font-size:16px;line-height:1.5}
-@media(min-width:821px){.rd .two{grid-template-rows:auto 1fr}.rd .rh{grid-area:1/1}.rd .body{grid-area:2/1}.rd .rs{grid-area:1/2/3/3}.rd .ac .rs{padding-top:36px}.rd .act{position:absolute;top:0;right:-8px;z-index:1}}
+@media(min-width:821px){.rd .two{grid-template-rows:auto 1fr}.rd .rh{grid-area:1/1}.rd .body{grid-area:2/1}.rd .rs{grid-area:1/2/3/3}.rdw header>*,.rdw .rd>*{max-width:1680px}.rd .two>*{align-self:start}.rd .ac .rs{padding-top:36px}.rd .act{position:absolute;top:0;right:-8px;z-index:1}}
 .adm{color:var(--link);margin-right:6px}
 dialog{border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,calc(100% - 32px))}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}#pwe{color:var(--red)}</style></head><body>
 <header><nav aria-label="메뉴"><a class="logo" href="#home">경제소학회 뉴스스크랩</a><a href="#home">홈</a><a href="#scraps">스크랩</a><a href="#tags">핵심 용어</a><a href="#week">담당표</a><a href="#members" id="me">회원</a><a class="btn w" href="#write">스크랩 쓰기</a></nav></header>
@@ -398,8 +398,17 @@ function render(){
   $$('header nav a:not(.logo):not(.btn)').forEach(a=>{const on=a.hash==='#'+(r.startsWith('scrap')||r.startsWith('day-')?'scraps':r.startsWith('member')||r==='join'?'members':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(state==='load'&&!isForm&&r!=='week')v.innerHTML='<div class="band"><p>불러오는 중이에요.</p></div>';
   else v.innerHTML=r==='write'?openForm(''):r.startsWith('edit-')?openForm(r.slice(5)):r.startsWith('scrap-')?vScrap(r.slice(6)):r==='scraps'?vScraps():r==='tags'?vTags():r==='members'||r==='join'?vMembers():r.startsWith('member-')?vMember(r.slice(7)):r.startsWith('day-')?vDay(r.slice(4)):r==='week'?vWeek():vHome();
-  if(fresh)scrollTo(0,0);
+  fit();if(fresh)scrollTo(0,0);
 }
+/* 읽는 화면: 창 높이에 맞는 가장 큰 배율로 채우기 */
+function fit(){
+  const e=$('.rd .two');document.body.classList.toggle('rdw',!!e);if(!e)return;
+  e.style.zoom=e.style.maxWidth='';if(innerWidth<821)return;
+  const over=()=>{const l=Math.max(...[...e.children].map(c=>c.getBoundingClientRect().bottom));return l+scrollY>innerHeight-24};
+  for(let z=1.5;z>1;z-=.02){e.style.zoom=z;e.style.maxWidth=1680/z+'px';if(!over())return}
+  e.style.zoom=e.style.maxWidth='';
+}
+addEventListener('resize',fit);document.fonts?.ready.then(fit);document.fonts?.addEventListener('loadingdone',fit);
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)}
 const note=m=>{const n=$('#note');n.textContent=m||'';n.hidden=!m};
 
@@ -469,7 +478,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>
 {
-const cur='3bbb2b7bc0b8';
+const cur='a53676409648';
 const check=async()=>{try{
   if(document.hidden)return;
   const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
